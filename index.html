@@ -23,12 +23,18 @@
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
-  :root{
+  :root:not([data-theme="light"]){
     --bg:#0E1115; --surface:#171B21; --sunk:#1F242C; --ink:#EEF1F5; --muted:#98A2B0; --line:#2C333D;
     --accent:#7C9DFF; --on-accent:#0B1020; --good:#5FD39A; --warn:#F2B84B; --bad:#FF8A7A;
     --good-bg:#143326; --warn-bg:#3A2C0E; --accent-bg:#1B2748; --bad-bg:#3D1A16;
     color-scheme:dark;
   }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1115; --surface:#171B21; --sunk:#1F242C; --ink:#EEF1F5; --muted:#98A2B0; --line:#2C333D;
+  --accent:#7C9DFF; --on-accent:#0B1020; --good:#5FD39A; --warn:#F2B84B; --bad:#FF8A7A;
+  --good-bg:#143326; --warn-bg:#3A2C0E; --accent-bg:#1B2748; --bad-bg:#3D1A16;
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -109,6 +115,7 @@ label.chk input{width:22px;height:22px;flex:none}
 .exrow{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .exrow:last-child{border-bottom:0}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.three label.f{justify-content:flex-end}
 hr{border:0;border-top:1px solid var(--line);width:100%;margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -160,8 +167,8 @@ fr:{
  pausedTitle:"« {x} » en attente", pausedSub:"« {f} » faits le {d}. « {x} » reste à faire.", resumeBtn:"Reprendre « {x} »", closeNo:"Clore la séance sans « {x} »",
  next:"Prochaine séance dans la rotation", lastSess:"Dernière séance : {s}, {d}", none:"Aucune séance enregistrée pour l'instant.",
  startX:"Commencer {x}", orOther:"Ou choisir une autre séance", orOtherInstead:"Ou commencer une autre séance à la place",
- welcomeT:"Bienvenue", welcomeB:"Commence par choisir un programme de départ. Tu pourras tout modifier ensuite : séances, exercices, nombre de séries, bi-sets.",
- tplPPL:"Push / Pull / Jambes", tplUL:"Haut / Bas du corps", tplS4:"Split 4 séances : pecs/dos, épaules/bras, cuisses ×2", tplEmpty:"Programme vide",
+ welcomeT:"Quel split veux-tu faire ?", welcomeB:"Choisis un type de split pour démarrer. Tu pourras tout modifier ensuite : séances, exercices, nombre de séries, bi-sets.",
+ tplPPL:"Push / Pull / Jambes (3 séances)", tplUL:"Haut / Bas du corps (2 séances)", tplFB:"Full body (1 séance)", tplS3:"Pecs/dos, épaules/bras, cuisses (3 séances)", tplEmpty:"Programme vide (je le construis moi-même)",
  histEmpty:"Aucune séance enregistrée. Lance la première depuis l'onglet Séance.", sets:"séries",
  backup:"Tes séances ne sont stockées que sur cet appareil. Pense à les exporter pour avoir une sauvegarde.", exportBtn:"Exporter",
  exercise:"Exercice", maxLoad:"Charge max ({u})", e1rm:"1RM estimé", sessions:"Séances",
@@ -190,6 +197,10 @@ fr:{
  lastExp:"Dernier export : {x}", never:"jamais", exportFile:"Exporter mes données", importFile:"Importer un fichier",
  impBad:"Fichier illisible ou invalide : rien n'a été modifié.", impAsk:"Remplacer toutes les données actuelles par ce fichier ({s} séances enregistrées, {p} séances de programme) ?", impYes:"Remplacer",
  reset:"Tout effacer", resetAsk:"Effacer le programme et toutes les séances de cet appareil ? Fais d'abord un export si tu veux les garder.", resetYes:"Tout effacer",
+ suStep:"Séance {i} sur {n}", suHelp:"Choisis combien d'exercices tu veux par groupe musculaire, puis sélectionne chaque exercice dans le menu. Tout reste modifiable ici, et plus tard dans l'onglet Programme.",
+ suCount:"Exercices dans la séance : {n}", suEx:"Exercice {n}", suOther:"Autre exercice…", suOtherPh:"Nom de l'exercice", suNoEx:"Aucun exercice pour ce groupe.", suLess:"Un exercice de moins", suMore:"Un exercice de plus",
+ suAddGroup:"Ajouter un groupe musculaire", suAddGroupBtn:"Ajouter", suNone:"Choisis au moins un exercice pour valider.", suCustomReq:"Donne un nom à chaque exercice « autre ».",
+ suOk:"Valider l'organisation de la séance", suPrev:"← Précédent", suCancel:"Changer de split",
  up:"Monter", down:"Descendre", months:["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."]
 },
 en:{
@@ -217,8 +228,8 @@ en:{
  pausedTitle:"“{x}” pending", pausedSub:"“{f}” done on {d}. “{x}” is still to do.", resumeBtn:"Resume “{x}”", closeNo:"Close the workout without “{x}”",
  next:"Next workout in the rotation", lastSess:"Last workout: {s}, {d}", none:"No workout recorded yet.",
  startX:"Start {x}", orOther:"Or pick another workout", orOtherInstead:"Or start another workout instead",
- welcomeT:"Welcome", welcomeB:"Start by choosing a starter program. You can change everything afterwards: workouts, exercises, number of sets, supersets.",
- tplPPL:"Push / Pull / Legs", tplUL:"Upper / Lower body", tplS4:"4-day split: chest/back, shoulders/arms, legs ×2", tplEmpty:"Empty program",
+ welcomeT:"Which split do you want to do?", welcomeB:"Pick a split type to start. You can change everything afterwards: workouts, exercises, number of sets, supersets.",
+ tplPPL:"Push / Pull / Legs (3 workouts)", tplUL:"Upper / Lower body (2 workouts)", tplFB:"Full body (1 workout)", tplS3:"Chest/back, shoulders/arms, legs (3 workouts)", tplEmpty:"Empty program (I build it myself)",
  histEmpty:"No workout recorded. Start the first one from the Workout tab.", sets:"sets",
  backup:"Your workouts are only stored on this device. Export them from time to time to have a backup.", exportBtn:"Export",
  exercise:"Exercise", maxLoad:"Max weight ({u})", e1rm:"Estimated 1RM", sessions:"Workouts",
@@ -246,56 +257,57 @@ en:{
  lastExp:"Last export: {x}", never:"never", exportFile:"Export my data", importFile:"Import a file",
  impBad:"Unreadable or invalid file: nothing was changed.", impAsk:"Replace all current data with this file ({s} recorded workouts, {p} program workouts)?", impYes:"Replace",
  reset:"Erase everything", resetAsk:"Erase the program and all workouts on this device? Export first if you want to keep them.", resetYes:"Erase everything",
+ suStep:"Workout {i} of {n}", suHelp:"Choose how many exercises you want per muscle group, then pick each exercise from the menu. Everything stays editable here, and later in the Program tab.",
+ suCount:"Exercises in this workout: {n}", suEx:"Exercise {n}", suOther:"Other exercise…", suOtherPh:"Exercise name", suNoEx:"No exercise for this group.", suLess:"One exercise less", suMore:"One exercise more",
+ suAddGroup:"Add a muscle group", suAddGroupBtn:"Add", suNone:"Pick at least one exercise to validate.", suCustomReq:"Give a name to every “other” exercise.",
+ suOk:"Validate this workout's organization", suPrev:"← Previous", suCancel:"Change split",
  up:"Move up", down:"Move down", months:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
 }};
 let lang = "fr";
 const t = (k, p) => { let s = (I18N[lang] && I18N[lang][k] !== undefined) ? I18N[lang][k] : I18N.fr[k]; if (typeof s !== "string") return s; if (p) for (const x in p) s = s.split("{" + x + "}").join(p[x]); return s; };
 
-/* ---------- Modèles de départ ---------- */
-const G = {chest:["Pecs","Chest"], back:["Dos","Back"], shoulders:["Épaules","Shoulders"], biceps:["Biceps","Biceps"], triceps:["Triceps","Triceps"], quads:["Quadriceps","Quads"], hams:["Ischios","Hamstrings"], calves:["Mollets","Calves"]};
-const EXN = { // [fr, en, groupe]
- bench:["Développé couché","Bench press","chest"], incdb:["Développé incliné haltères","Incline dumbbell press","chest"], ohp:["Développé militaire","Overhead press","shoulders"],
- lat:["Élévations latérales","Lateral raise","shoulders"], push:["Extension triceps poulie","Triceps pushdown","triceps"], row:["Rowing barre","Barbell row","back"],
- pull:["Tirage vertical","Lat pulldown","back"], crow:["Tirage horizontal","Seated cable row","back"], face:["Face pull","Face pull","shoulders"], curl:["Curl haltères","Dumbbell curl","biceps"],
- squat:["Squat","Squat","quads"], rdl:["Soulevé de terre roumain","Romanian deadlift","hams"], lp:["Presse à cuisses","Leg press","quads"], legcurl:["Leg curl","Leg curl","hams"], calf:["Mollets debout","Standing calf raise","calves"]
+/* ---------- Catalogue d'exercices et modèles de départ ---------- */
+const GROUPS = {chest:["Pecs","Chest"], back:["Dos","Back"], shoulders:["Épaules","Shoulders"], traps:["Trapèzes","Traps"], biceps:["Biceps","Biceps"], triceps:["Triceps","Triceps"], quads:["Quadriceps","Quads"], hams:["Ischios","Hamstrings"], glutes:["Fessiers","Glutes"], adductors:["Adducteurs","Adductors"], abductors:["Abducteurs","Abductors"], calves:["Mollets","Calves"], abs:["Abdominaux","Abs"], forearms:["Avant-bras","Forearms"]};
+const CAT = [ // [id, groupe, fr, en]
+ ["bench","chest","Développé couché barre","Barbell bench press"], ["db_bench","chest","Développé couché haltères","Dumbbell bench press"], ["incline_bb","chest","Développé incliné barre","Incline barbell press"], ["inc_db","chest","Développé incliné haltères","Incline dumbbell press"],
+ ["decline","chest","Développé décliné","Decline press"], ["db_flyes","chest","Écartés haltères","Dumbbell flyes"], ["cable_cross","chest","Écartés à la poulie","Cable crossover"], ["pec_deck","chest","Pec deck","Pec deck"],
+ ["pullover","chest","Pull-over","Pullover"], ["chest_dips","chest","Dips pectoraux","Chest dips"], ["pushups","chest","Pompes","Push-ups"], ["chest_machine","chest","Développé machine","Machine chest press"],
+ ["wide_pd","back","Tirage haut large","Wide-grip lat pulldown"], ["close_pd","back","Tirage haut serré","Close-grip lat pulldown"], ["lat_pd","back","Tirage vertical","Lat pulldown"], ["close_row","back","Tirage bas serré","Close-grip seated cable row"],
+ ["seated_row","back","Tirage horizontal","Seated cable row"], ["row_bb","back","Rowing barre","Barbell row"], ["row_db","back","Rowing haltère","One-arm dumbbell row"], ["tbar","back","Rowing T-bar","T-bar row"],
+ ["pullups","back","Tractions","Pull-ups"], ["cable_lat","back","Grand dorsal à la poulie","Cable lat pull"], ["straight_arm","back","Tirage bras tendus","Straight-arm pulldown"], ["deadlift","back","Soulevé de terre","Deadlift"], ["back_machine","back","Rowing machine","Machine row"],
+ ["ohp","shoulders","Développé militaire","Overhead press"], ["ohp_var","shoulders","Développé épaules","Shoulder press"], ["arnold","shoulders","Développé Arnold","Arnold press"], ["lat_raise","shoulders","Élévations latérales","Lateral raises"],
+ ["cable_lat_raise","shoulders","Élévations latérales poulie","Cable lateral raises"], ["front_raise","shoulders","Élévations frontales","Front raises"], ["rev_fly","shoulders","Oiseau","Reverse fly"], ["cable_rear","shoulders","Arrière d'épaule à la poulie","Cable rear delt fly"], ["face","shoulders","Face pull","Face pull"],
+ ["shrugs","traps","Trapèzes","Shrugs"], ["upright","traps","Tirage menton","Upright row"],
+ ["curl_stand","biceps","Curl haltères debout","Standing dumbbell curl"], ["curl_db","biceps","Curl haltères","Dumbbell curl"], ["curl_bar","biceps","Curl barre","Barbell curl"], ["scott","biceps","Curl Scott haltères","Dumbbell preacher curl"],
+ ["conc_curl","biceps","Curl concentré assis","Seated concentration curl"], ["hammer","biceps","Curl marteau","Hammer curl"], ["incline_curl","biceps","Curl incliné","Incline curl"], ["cable_curl","biceps","Curl poulie","Cable curl"],
+ ["towel_pd","triceps","Triceps poulie à la serviette","Towel cable triceps pushdown"], ["pushdown","triceps","Extension triceps poulie","Triceps pushdown"], ["skull","triceps","Barre au front","Skullcrusher"], ["lying_ext","triceps","Extensions triceps allongé","Lying triceps extension"],
+ ["overhead_ext","triceps","Extension triceps nuque","Overhead triceps extension"], ["tri_dips","triceps","Dips triceps","Triceps dips"], ["kickback","triceps","Kickback triceps","Triceps kickback"],
+ ["squat","quads","Squat","Squat"], ["front_squat","quads","Front squat","Front squat"], ["hack","quads","Hack squat","Hack squat"], ["leg_press","quads","Presse à cuisses","Leg press"], ["leg_ext","quads","Leg extension","Leg extension"], ["lunges","quads","Fentes","Lunges"], ["bulgarian","quads","Squat bulgare","Bulgarian split squat"],
+ ["lc_single","hams","Leg curl jambe par jambe","Single-leg curl"], ["lc_lying","hams","Leg curl allongé","Lying leg curl"], ["lc_seated","hams","Leg curl assis","Seated leg curl"], ["sldl","hams","Soulevé de terre jambes tendues","Stiff-leg deadlift"], ["rdl","hams","Soulevé de terre roumain","Romanian deadlift"], ["good_morning","hams","Good morning","Good morning"],
+ ["hip_thrust","glutes","Hip thrust","Hip thrust"], ["glute_kick","glutes","Kickback fessiers poulie","Cable glute kickback"], ["glute_bridge","glutes","Pont fessier","Glute bridge"],
+ ["adduct","adductors","Adducteurs","Hip adduction"], ["abduct","abductors","Abducteurs","Hip abduction"],
+ ["calf","calves","Mollets","Calf raises"], ["calf_stand","calves","Mollets debout","Standing calf raise"], ["calf_seated","calves","Mollets assis","Seated calf raise"], ["calf_press","calves","Mollets à la presse","Leg press calf raise"],
+ ["crunch","abs","Crunch","Crunch"], ["plank","abs","Gainage","Plank"], ["leg_raise","abs","Relevé de jambes","Leg raises"], ["cable_crunch","abs","Crunch à la poulie","Cable crunch"],
+ ["wrist_curl","forearms","Curl poignets","Wrist curl"], ["rev_curl","forearms","Curl inversé","Reverse curl"]
+];
+const CATBY = {}; CAT.forEach(c => { CATBY[c[0]] = c; });
+const VAR_BARRE = [["Barre","Barbell"], ["Haltères","Dumbbells"]];
+/* Modèle : séances ; g = groupes dans l'ordre, avec les exercices par défaut (id ou [id, options]) ;
+   pair = deux groupes enchaînés en bi-sets ; splitAt = groupe à partir duquel la séance peut être repoussée */
+const SETUP_TPL = {
+ s3:[
+  {n:["Pecs / Dos","Chest / Back"], g:[["chest",["incline_bb","db_bench","db_flyes","pullover"]], ["back",["wide_pd","close_pd","close_row","cable_lat"]]]},
+  {n:["Épaules / Bras","Shoulders / Arms"], g:[["shoulders",["rev_fly","cable_rear",["lat_raise",{light:true}],["ohp_var",{variants:true}]]], ["traps",["shrugs"]], ["biceps",["curl_stand","scott","conc_curl"]], ["triceps",["towel_pd","skull","lying_ext"]]], pair:["biceps","triceps"], splitAt:"biceps", p:[["Épaules","Bras"],["Shoulders","Arms"]]},
+  {n:["Cuisses","Legs"], g:[["hams",["lc_single","lc_lying",["sldl",{optional:true}]]], ["quads",["leg_ext","hack"]], ["adductors",["adduct"]], ["abductors",["abduct"]], ["calves",["calf"]]]}],
+ ppl:[
+  {n:["Push","Push"], g:[["chest",["bench","inc_db"]], ["shoulders",["ohp","lat_raise"]], ["triceps",["pushdown"]]]},
+  {n:["Pull","Pull"], g:[["back",["row_bb","lat_pd","seated_row"]], ["shoulders",["face"]], ["biceps",["curl_db"]]]},
+  {n:["Jambes","Legs"], g:[["quads",["squat","leg_press"]], ["hams",["rdl","lc_lying"]], ["calves",["calf_stand"]]]}],
+ ul:[
+  {n:["Haut du corps","Upper body"], g:[["chest",["bench"]], ["back",["row_bb","lat_pd"]], ["shoulders",["ohp"]], ["biceps",["curl_db"]], ["triceps",["pushdown"]]]},
+  {n:["Bas du corps","Lower body"], g:[["quads",["squat","leg_press"]], ["hams",["rdl","lc_lying"]], ["calves",["calf_stand"]]]}],
+ fb:[{n:["Full body","Full body"], g:[["quads",["squat"]], ["chest",["bench"]], ["back",["row_bb"]], ["shoulders",["ohp"]], ["hams",["rdl"]]]}]
 };
-const TEMPLATES = {
- ppl:[["Push","Push",["bench","incdb","ohp","lat","push"]],["Pull","Pull",["row","pull","crow","face","curl"]],["Jambes","Legs",["squat","rdl","lp","legcurl","calf"]]],
- ul:[["Haut du corps","Upper body",["bench","row","ohp","pull","curl","push"]],["Bas du corps","Lower body",["squat","rdl","lp","legcurl","calf"]]]
-};
-/* Split 4 séances : [fr, en, groupe fr, groupe en, options] ; "+" devant = bi-set avec l'exercice précédent */
-function buildSplit4() {
-  const i = lang === "en" ? 1 : 0, ex = (fr, en, gfr, gen, o) => Object.assign(newEx(i ? en : fr, i ? gen : gfr), o || {});
-  const V = [{id:uid(), label:i ? "Barbell" : "Barre"}, {id:uid(), label:i ? "Dumbbells" : "Haltères"}];
-  const bi = e => { e.withPrev = true; return e; };
-  const sess = (fr, en, list, split) => ({id:uid(), name:i ? en : fr, split:split || null, ex:list});
-  return [
-    sess("Pecs / Dos", "Chest / Back", [
-      ex("Développé incliné barre","Incline barbell press","Pecs","Chest"), ex("Développé couché haltères","Dumbbell bench press","Pecs","Chest"),
-      ex("Écartés haltères","Dumbbell flyes","Pecs","Chest"), ex("Pull-over","Pullover","Pecs","Chest"),
-      ex("Tirage haut large","Wide-grip lat pulldown","Dos","Back"), ex("Tirage haut serré","Close-grip lat pulldown","Dos","Back"),
-      ex("Tirage bas serré","Close-grip seated cable row","Dos","Back"), ex("Grand dorsal à la poulie","Cable lat pull","Dos","Back")]),
-    sess("Épaules / Bras", "Shoulders / Arms", [
-      ex("Oiseau","Reverse fly","Épaules","Shoulders"), ex("Arrière d'épaule à la poulie","Cable rear delt fly","Épaules","Shoulders"),
-      ex("Élévations latérales","Lateral raises","Épaules","Shoulders", {light:true}), ex("Développé épaules","Overhead press","Épaules","Shoulders", {variants:V}),
-      ex("Trapèzes","Shrugs","Trapèzes","Traps"),
-      ex("Curl haltères debout","Standing dumbbell curl","Biceps","Biceps"), bi(ex("Triceps poulie à la serviette","Towel cable triceps pushdown","Triceps","Triceps")),
-      ex("Curl Scott haltères","Dumbbell preacher curl","Biceps","Biceps"), bi(ex("Barre au front","Skullcrusher","Triceps","Triceps")),
-      ex("Curl concentré assis","Seated concentration curl","Biceps","Biceps"), bi(ex("Extensions triceps allongé","Lying triceps extension","Triceps","Triceps"))],
-      {after:5, first:i ? "Shoulders" : "Épaules", title:i ? "Arms" : "Bras"}),
-    sess("Cuisses 1", "Legs 1", [
-      ex("Leg curl jambe par jambe","Single-leg curl","Ischios","Hamstrings"), ex("Leg curl allongé","Lying leg curl","Ischios","Hamstrings"),
-      ex("Soulevé de terre jambes tendues","Stiff-leg deadlift","Ischios","Hamstrings", {optional:true}),
-      ex("Leg extension","Leg extension","Quadriceps","Quads"), ex("Hack squat","Hack squat","Quadriceps","Quads")]),
-    sess("Cuisses 2", "Legs 2", [
-      ex("Adducteurs","Hip adduction","Adducteurs","Adductors"), ex("Abducteurs","Hip abduction","Abducteurs","Abductors"), ex("Mollets","Calf raises","Mollets","Calves")])
-  ];
-}
-function buildTemplate(k) {
-  if (k === "s4") return buildSplit4();
-  const i = lang === "en" ? 1 : 0;
-  return TEMPLATES[k].map(s => ({id:uid(), name:s[i], split:null, ex:s[2].map(x => newEx(EXN[x][i], G[EXN[x][2]][i]))}));
-}
 
 /* ---------- Données ---------- */
 const DEF_RULE = {low:6, target:8, top:10};
@@ -446,6 +458,7 @@ document.addEventListener("visibilitychange", () => { if (document.hidden && sav
 window.addEventListener("pagehide", () => { if (saveTimer) persistNow(); });
 
 /* ---------- État d'interface ---------- */
+let setup = null;
 let view = "seance", openId = null, progKey = null, confirmDel = null, showAll = false, planEdit = null;
 const app = document.getElementById("app");
 const unlocked = new Set();
@@ -461,7 +474,7 @@ function activeWorkout() { if (openId && S.workouts[openId]) return openId; cons
 function render() {
   ["seance","progression","historique","programme"].forEach(v => document.getElementById("tab-" + v).setAttribute("aria-selected", String(v === view)));
   let h = storeOk ? "" : '<div class="banner err">' + esc(t("storageOff")) + "</div>";
-  h += view === "seance" ? renderSeance() : view === "progression" ? renderProg() : view === "historique" ? renderHist() : renderPlan();
+  h += setup ? renderSetup() : view === "seance" ? renderSeance() : view === "progression" ? renderProg() : view === "historique" ? renderHist() : renderPlan();
   app.innerHTML = h;
   if (view === "progression") drawChart();
 }
@@ -524,6 +537,72 @@ function exCard(id, w, ex) {
   if (ex.light) h += '<div class="small muted">' + esc(t("lightHelp")) + "</div>";
   return h + "</div>";
 }
+/* Assistant après le choix d'un split : combien d'exercices par groupe musculaire, puis chaque exercice dans un menu */
+function startSetup(k) {
+  const i = lang === "en" ? 1 : 0;
+  setup = {i:0, sess:SETUP_TPL[k].map(sd => ({
+    name:sd.n[i], pair:sd.pair || null, splitAt:sd.splitAt || null, p1:sd.p ? sd.p[i][0] : "", p2:sd.p ? sd.p[i][1] : "",
+    groups:sd.g.map(g => ({gid:g[0], slots:g[1].map(x => { const a = Array.isArray(x) ? x : [x]; return {pick:a[0], custom:"", attrs:a[1] || null}; })}))
+  }))};
+  render(); window.scrollTo(0, 0);
+}
+const catName = c => c[lang === "en" ? 3 : 2];
+function suValid() { const s = setup.sess[setup.i]; let n = 0, ok = true; s.groups.forEach(g => g.slots.forEach(sl => { n++; if (sl.pick === "__custom" && !sl.custom.trim()) ok = false; })); return {n, ok:ok && n > 0, custom:!ok}; }
+function suNewSlot(s, g) {
+  const used = new Set(); s.groups.forEach(x => x.slots.forEach(sl => used.add(sl.pick)));
+  const opts = CAT.filter(c => c[1] === g.gid), free = opts.find(c => !used.has(c[0])) || opts[0];
+  return {pick:free ? free[0] : "__custom", custom:"", attrs:null};
+}
+function suStatus(v) { return v.n === 0 ? t("suNone") : v.custom ? t("suCustomReq") : ""; }
+function renderSetup() {
+  const si = setup.i, s = setup.sess[si], n = setup.sess.length, v = suValid(), gi = lang === "en" ? 1 : 0;
+  let h = '<div class="card"><span class="small muted">' + esc(t("suStep", {i:si + 1, n})) + "</span><h2>" + esc(s.name) + '</h2><span class="small muted">' + esc(t("suHelp")) + "</span></div>";
+  s.groups.forEach((g, gx) => {
+    h += '<div class="card"><div class="row between"><h3>' + esc(GROUPS[g.gid][gi]) + '</h3><span class="row"><button class="ib" data-act="su-less" data-gx="' + gx + '" aria-label="' + esc(t("suLess")) + '"' + (g.slots.length === 0 ? " disabled" : "") + '>−</button><b class="num" style="min-width:24px;text-align:center">' + g.slots.length + '</b><button class="ib" data-act="su-more" data-gx="' + gx + '" aria-label="' + esc(t("suMore")) + '"' + (g.slots.length >= 8 ? " disabled" : "") + ">+</button></span></div>";
+    if (!g.slots.length) h += '<span class="small muted">' + esc(t("suNoEx")) + "</span>";
+    g.slots.forEach((sl, k) => {
+      h += '<label class="f">' + esc(t("suEx", {n:k + 1})) + '<select data-slot="' + gx + ":" + k + '">' + CAT.filter(c => c[1] === g.gid).map(c => '<option value="' + c[0] + '"' + (sl.pick === c[0] ? " selected" : "") + ">" + esc(catName(c)) + "</option>").join("") + '<option value="__custom"' + (sl.pick === "__custom" ? " selected" : "") + ">" + esc(t("suOther")) + "</option></select></label>";
+      if (sl.pick === "__custom") h += '<input type="text" maxlength="60" data-cust="' + gx + ":" + k + '" value="' + esc(sl.custom) + '" placeholder="' + esc(t("suOtherPh")) + '" aria-label="' + esc(t("suOtherPh")) + '">';
+    });
+    h = h.replace(/$/, "") + "</div>";
+  });
+  const free = Object.keys(GROUPS).filter(x => !s.groups.some(g => g.gid === x));
+  if (free.length) h += '<div class="card"><label class="f">' + esc(t("suAddGroup")) + '<select id="su-newgrp">' + free.map(x => '<option value="' + x + '">' + esc(GROUPS[x][gi]) + "</option>").join("") + '</select></label><button class="btn block" data-act="su-addgrp">' + esc(t("suAddGroupBtn")) + "</button></div>";
+  h += '<div class="card"><b id="su-count">' + esc(t("suCount", {n:v.n})) + '</b><span class="small" id="su-none" style="color:var(--bad)"' + (suStatus(v) ? "" : " hidden") + ">" + esc(suStatus(v)) + '</span><button class="btn primary block" id="su-ok" data-act="su-ok"' + (v.ok ? "" : " disabled") + ">" + esc(t("suOk")) + '</button><div class="row"><button class="btn grow" data-act="su-cancel">' + esc(t("suCancel")) + "</button>" + (si > 0 ? '<button class="btn grow" data-act="su-prev">' + esc(t("suPrev")) + "</button>" : "") + "</div></div>";
+  return h;
+}
+function suRefreshStatus() {
+  const v = suValid(), st = suStatus(v), c = document.getElementById("su-count"), m = document.getElementById("su-none"), b = document.getElementById("su-ok");
+  if (c) c.textContent = t("suCount", {n:v.n}); if (m) { m.textContent = st; m.hidden = !st; } if (b) b.disabled = !v.ok;
+}
+function buildSetupSession(sd) {
+  const gi = lang === "en" ? 1 : 0, by = {};
+  const mk = (gid, sl) => {
+    let e;
+    if (sl.pick === "__custom") e = newEx(sl.custom.trim().slice(0, 60), GROUPS[gid][gi]);
+    else { const c = CATBY[sl.pick]; e = newEx(catName(c), GROUPS[gid][gi]); const a = sl.attrs || {}; if (a.light) e.light = true; if (a.optional) e.optional = true; if (a.variants) e.variants = VAR_BARRE.map(x => ({id:uid(), label:x[gi]})); }
+    e._g = gid; return e;
+  };
+  sd.groups.forEach(g => { by[g.gid] = g.slots.map(sl => mk(g.gid, sl)); });
+  const ex = [], done = {}, pr = sd.pair;
+  sd.groups.forEach(g => {
+    if (done[g.gid]) return;
+    if (pr && pr.indexOf(g.gid) >= 0 && by[pr[0]] && by[pr[1]]) {
+      pr.forEach(x => { done[x] = 1; }); const a = by[pr[0]], b = by[pr[1]];
+      for (let k = 0; k < Math.max(a.length, b.length); k++) { if (a[k]) ex.push(a[k]); if (b[k]) { b[k].withPrev = !!a[k]; ex.push(b[k]); } }
+    } else { done[g.gid] = 1; by[g.gid].forEach(e => ex.push(e)); }
+  });
+  let split = null;
+  if (sd.splitAt) { const idx = blocksOf({ex}).findIndex(b => b.some(e => e._g === sd.splitAt)); if (idx >= 1) split = {after:idx, first:sd.p1, title:sd.p2}; }
+  ex.forEach(e => { delete e._g; });
+  return {id:uid(), name:sd.name, split, ex};
+}
+function finishSetup() {
+  S.program.sessions = setup.sess.map(buildSetupSession); setup = null; normalize(); persistNow(); render(); window.scrollTo(0, 0);
+}
+function tplButtons() {
+  return '<button class="btn primary block" data-tpl="s3">' + esc(t("tplS3")) + '</button><button class="btn block" data-tpl="ppl">' + esc(t("tplPPL")) + '</button><button class="btn block" data-tpl="ul">' + esc(t("tplUL")) + '</button><button class="btn block" data-tpl="fb">' + esc(t("tplFB")) + '</button><button class="btn block" data-tpl="empty">' + esc(t("tplEmpty")) + "</button>";
+}
 function nextType() {
   const last = sorted().find(w => w.done || w.paused), ss = S.program.sessions; if (!last) return ss[0].id;
   const i = ss.findIndex(s => s.id === last.type);
@@ -531,7 +610,7 @@ function nextType() {
 }
 function renderStart() {
   const ss = S.program.sessions;
-  if (!ss.length) return '<div class="card"><h2>' + esc(t("welcomeT")) + '</h2><span class="small muted">' + esc(t("welcomeB")) + '</span><button class="btn primary block" data-tpl="s4">' + esc(t("tplS4")) + '</button><button class="btn block" data-tpl="ppl">' + esc(t("tplPPL")) + '</button><button class="btn block" data-tpl="ul">' + esc(t("tplUL")) + '</button><button class="btn block" data-tpl="empty">' + esc(t("tplEmpty")) + "</button></div>";
+  if (!ss.length) return '<div class="card"><h2>' + esc(t("welcomeT")) + '</h2><span class="small muted">' + esc(t("welcomeB")) + '</span>' + tplButtons() + "</div>";
   const nxt = nextType(), last = sorted().find(w => w.done || w.paused), p = sorted().find(w => w.paused && !w.done);
   let h = "";
   if (p) {
@@ -606,7 +685,7 @@ function renderPlan() {
   let h = '<div class="card"><h3>' + esc(t("plan")) + "</h3>" +
     (ss.length ? ss.map((s, i) => '<div class="exrow"><div class="grow"><b>' + esc(s.name) + '</b><br><span class="small muted">' + esc(t("exCount", {n:s.ex.length})) + '</span></div><button class="ib" data-act="ps-up" data-i="' + i + '" aria-label="' + esc(t("up")) + '"' + (i === 0 ? " disabled" : "") + '>▲</button><button class="ib" data-act="ps-down" data-i="' + i + '" aria-label="' + esc(t("down")) + '"' + (i === ss.length - 1 ? " disabled" : "") + '>▼</button><button class="btn sm" data-act="ps-edit" data-i="' + i + '">' + esc(t("editBtn")) + "</button></div>").join("") : '<span class="small muted">' + esc(t("welcomeB")) + "</span>") +
     '<button class="btn block" data-act="ps-add">' + esc(t("addSess")) + "</button>" +
-    (!ss.length ? '<button class="btn block" data-tpl="s4">' + esc(t("tplS4")) + '</button><button class="btn block" data-tpl="ppl">' + esc(t("tplPPL")) + '</button><button class="btn block" data-tpl="ul">' + esc(t("tplUL")) + "</button>" : "") + "</div>";
+    (!ss.length ? tplButtons() : "") + "</div>";
   const R = S.rule, n = Object.keys(S.workouts).length;
   h += '<div class="card"><h3>' + esc(t("ruleT")) + '</h3><div class="three"><label class="f">' + esc(t("ruleLow")) + '<input type="number" inputmode="numeric" min="1" max="30" id="r-low" value="' + R.low + '"></label><label class="f">' + esc(t("ruleTarget")) + '<input type="number" inputmode="numeric" min="1" max="40" id="r-target" value="' + R.target + '"></label><label class="f">' + esc(t("ruleTop")) + '<input type="number" inputmode="numeric" min="1" max="40" id="r-top" value="' + R.top + '"></label></div><span class="small muted">' + esc(t("ruleNote")) + "</span></div>";
   h += '<div class="card"><h3>' + esc(t("settings")) + '</h3><label class="f">' + esc(t("langT")) + '<select id="s-lang"><option value="fr"' + (lang === "fr" ? " selected" : "") + '>Français</option><option value="en"' + (lang === "en" ? " selected" : "") + '>English</option></select></label>' +
@@ -736,6 +815,7 @@ function refreshCard(card, id) {
 }
 app.addEventListener("input", e => {
   const t0 = e.target;
+  if (setup && t0.dataset && t0.dataset.cust !== undefined) { const q = t0.dataset.cust.split(":"); setup.sess[setup.i].groups[+q[0]].slots[+q[1]].custom = t0.value.slice(0, 60); suRefreshStatus(); return; }
   if (t0.id === "prog-ex" || t0.id === "s-lang" || t0.id === "s-unit") return;
   if (t0.id === "pe-name") { const s = sessOf(planEdit); if (s) { s.name = t0.value.slice(0, 60); save(); } return; }
   if (t0.id === "pe-first" || t0.id === "pe-title") { const s = sessOf(planEdit), sp = s && splitOf(s); if (sp) { sp[t0.id === "pe-first" ? "first" : "title"] = t0.value.slice(0, 40); save(); } return; }
@@ -758,6 +838,11 @@ app.addEventListener("input", e => {
 });
 app.addEventListener("change", e => {
   const x = e.target;
+  if (setup && x.dataset && x.dataset.slot !== undefined) {
+    const q = x.dataset.slot.split(":"), sl = setup.sess[setup.i].groups[+q[0]].slots[+q[1]], was = sl.pick;
+    sl.pick = x.value; if (was !== x.value) sl.attrs = null;
+    render(); if (x.value === "__custom") { const f = app.querySelector('[data-cust="' + x.dataset.slot + '"]'); if (f) f.focus(); } return;
+  }
   if (x.id === "prog-ex") { progKey = x.value; render(); }
   else if (x.id === "s-lang") { lang = x.value === "en" ? "en" : "fr"; S.lang = lang; persistNow(); applyLang(); render(); }
   else if (x.id === "s-unit") { S.unit = x.value === "lb" ? "lb" : "kg"; persistNow(); render(); }
@@ -782,7 +867,7 @@ app.addEventListener("click", e => {
   const b = x.closest("button"); if (!b) return;
   const id = activeWorkout(), d = b.dataset;
   if (d.tpl) {
-    if (d.tpl !== "empty") S.program.sessions = buildTemplate(d.tpl);
+    if (d.tpl !== "empty") { startSetup(d.tpl); return; }
     else if (!S.program.sessions.length) { const s = {id:uid(), name:t("newSess"), split:null, ex:[]}; S.program.sessions.push(s); planEdit = s.id; view = "programme"; }
     persistNow(); render(); return;
   }
@@ -799,6 +884,16 @@ app.addEventListener("click", e => {
     ensureEntry(S.workouts[id], ex).v = d.variant; persistNow(); render(); return;
   }
   const act = d.act; if (!act) return;
+  if (act.slice(0, 3) === "su-" && setup) {
+    const cur = setup.sess[setup.i];
+    if (act === "su-cancel") { setup = null; render(); window.scrollTo(0, 0); }
+    else if (act === "su-prev") { setup.i = Math.max(0, setup.i - 1); render(); window.scrollTo(0, 0); }
+    else if (act === "su-more") { const g = cur.groups[+d.gx]; if (g.slots.length < 8) { g.slots.push(suNewSlot(cur, g)); render(); } }
+    else if (act === "su-less") { const g = cur.groups[+d.gx]; g.slots.pop(); render(); }
+    else if (act === "su-addgrp") { const sel = document.getElementById("su-newgrp"); if (sel && sel.value) { const g = {gid:sel.value, slots:[]}; g.slots.push(suNewSlot(cur, g)); cur.groups.push(g); render(); } }
+    else if (act === "su-ok") { if (!suValid().ok) return; if (setup.i < setup.sess.length - 1) { setup.i++; render(); window.scrollTo(0, 0); } else finishSetup(); }
+    return;
+  }
   /* programme */
   const sess = planEdit ? sessOf(planEdit) : null, i = d.i !== undefined ? +d.i : -1;
   if (act === "export") { exportData(); return; }
@@ -838,6 +933,8 @@ document.querySelector(".tabs").addEventListener("click", e => { const b = e.tar
   let raw = null;
   try { raw = localStorage.getItem(STORE); } catch (e) { storeOk = false; }
   if (raw) { let d = null; try { d = sanitize(JSON.parse(raw)); } catch (e) { d = null; } if (d) S = d; else { try { localStorage.setItem(STORE + "-illisible", raw); } catch (e) {} } }
+  const forceTheme = () => { const h = location.hash.replace("#", ""); if (h === "dark" || h === "light") document.documentElement.dataset.theme = h; else delete document.documentElement.dataset.theme; };
+  forceTheme(); window.addEventListener("hashchange", forceTheme);
   lang = S.lang || (/^fr/i.test(navigator.language || "") ? "fr" : "en");
   normalize(); applyLang(); render();
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}

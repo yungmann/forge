@@ -67,6 +67,9 @@ main{display:flex;flex-direction:column;gap:12px;padding-top:12px}
 .advice.push{border-left-color:var(--warn);background:var(--warn-bg)}
 .sets{display:grid;grid-template-columns:34px 1fr 1fr;gap:6px 8px;align-items:center}
 .sets .hd{font:600 12px var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.sets .rcell{display:flex;gap:6px;align-items:center;min-width:0}
+.sets .rcell input{flex:1;min-width:0;width:auto}
+.sets .rcell .ib{flex:none;padding:0;width:36px;height:44px;display:flex;align-items:center;justify-content:center}
 .sets .lb{font:700 18px var(--display);color:var(--muted);text-align:center}
 .sets .lb.w{font-size:13px}
 input,select,button,textarea{font-family:var(--body)}
@@ -151,7 +154,7 @@ fr:{
  showFirst:"Afficher aussi « {x} »", hideFirst:"Masquer « {x} »",
  help:"É1, É2… = échauffements, hors statistiques. Séries de travail : {low} à {target} reps propres. Une ligne remplie se verrouille seule, reps en vert, ou en rouge sous {low} reps : touche-la pour la modifier. Dernière rep incomplète ou aidée : saisis une demi-rep, par exemple 7,5.",
  notesTitle:"Tes commentaires à relire", notesSub:"Dernier commentaire laissé sur chaque exercice de cette séance.", noteAt:"Commentaire du {d} :",
- notePh:"Commentaire : sensations, réglage, douleur…", noteLbl:"Commentaire {x}",
+ delWarmT:"Supprimer cet échauffement ?", delSetB2:"Cette ligne sera retirée de la séance.", delWarm:"Supprimer l'échauffement {n}", delSet:"Supprimer la série {n}", delSetT:"Supprimer cette série ?", delSetB:"Les valeurs saisies seront effacées.", delSetOk:"Supprimer", addKindT:"Quel type de série ?", addKindS:"Série de travail", addKindW:"Série d'échauffement", addSet:"Ajouter une série", addSetT:"Série de travail en plus", addSetB:"Je te laisse faire cette fois-ci mais sache que ça sert à rien.", addSetOk:"Valider", notePh:"Commentaire : sensations, réglage, douleur…", noteLbl:"Commentaire {x}",
  postpone:"Repousser « {x} » à demain", finish:"Terminer la séance", close:"Fermer",
  delSess:"Supprimer cette séance", delAsk:"Supprimer cette séance et ses séries ?", delYes:"Supprimer", keep:"Garder",
  unknownSess:"La séance « {x} » n'existe plus dans ton programme. Tu peux la supprimer de l'historique.", unknown:"Séance inconnue",
@@ -168,7 +171,7 @@ fr:{
  next:"Prochaine séance dans la rotation", lastSess:"Dernière séance : {s}, {d}", none:"Aucune séance enregistrée pour l'instant.",
  startX:"Commencer {x}", orOther:"Ou choisir une autre séance", orOtherInstead:"Ou commencer une autre séance à la place",
  welcomeT:"Quel split veux-tu faire ?", welcomeB:"Choisis un type de split pour démarrer. Tu pourras tout modifier ensuite : séances, exercices, nombre de séries, bi-sets.",
- tplPPL:"Push / Pull / Jambes (3 séances)", tplUL:"Haut / Bas du corps (2 séances)", tplFB:"Full body (1 séance)", tplS3:"Pecs/dos, épaules/bras, cuisses (3 séances)", tplEmpty:"Programme vide (je le construis moi-même)",
+ tplPPL:"Push / Pull / Jambes (3 séances)", tplUL:"Haut / Bas du corps (2 séances)", tplFB:"Full body (1 séance)", tplS3:"Pecs/dos, épaules/bras, cuisses (3 séances)", tplEmpty:"Programme personnalisé",
  histEmpty:"Aucune séance enregistrée. Lance la première depuis l'onglet Séance.", sets:"séries",
  backup:"Tes séances ne sont stockées que sur cet appareil. Pense à les exporter pour avoir une sauvegarde.", exportBtn:"Exporter",
  exercise:"Exercice", maxLoad:"Charge max ({u})", e1rm:"1RM estimé", sessions:"Séances",
@@ -200,7 +203,7 @@ fr:{
  suStep:"Séance {i} sur {n}", suHelp:"Choisis combien d'exercices tu veux par groupe musculaire, puis sélectionne chaque exercice dans le menu. Tout reste modifiable ici, et plus tard dans l'onglet Programme.",
  suCount:"Exercices dans la séance : {n}", suEx:"Exercice {n}", suOther:"Autre exercice…", suOtherPh:"Nom de l'exercice", suNoEx:"Aucun exercice pour ce groupe.", suLess:"Un exercice de moins", suMore:"Un exercice de plus",
  suAddGroup:"Ajouter un groupe musculaire", suAddGroupBtn:"Ajouter", suNone:"Choisis au moins un exercice pour valider.", suCustomReq:"Donne un nom à chaque exercice « autre ».",
- suOk:"Valider l'organisation de la séance", suPrev:"← Précédent", suCancel:"Changer de split",
+ suFirst:"Commencer par", suPairHelp:"Chaque ligne est un bi-set : un exercice de biceps enchaîné avec un exercice de triceps.", suOk:"Valider l'organisation de la séance", suPrev:"← Précédent", suCancel:"Changer de split",
  up:"Monter", down:"Descendre", months:["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."]
 },
 en:{
@@ -212,7 +215,7 @@ en:{
  showFirst:"Also show “{x}”", hideFirst:"Hide “{x}”",
  help:"W1, W2… = warm-ups, not counted in stats. Work sets: {low} to {target} clean reps. A filled row locks itself, reps in green, or red under {low} reps: tap it to edit. Last rep incomplete or assisted: enter a half rep, for example 7.5.",
  notesTitle:"Your notes to reread", notesSub:"Latest note left on each exercise of this workout.", noteAt:"Note from {d}:",
- notePh:"Note: feel, setup, pain…", noteLbl:"Note {x}",
+ delWarmT:"Delete this warm-up?", delSetB2:"This row will be removed from the workout.", delWarm:"Delete warm-up {n}", delSet:"Delete set {n}", delSetT:"Delete this set?", delSetB:"The values entered will be erased.", delSetOk:"Delete", addKindT:"Which type of set?", addKindS:"Working set", addKindW:"Warm-up set", addSet:"Add a set", addSetT:"Extra working set", addSetB:"I'll let you do it this time, but know that it's pointless.", addSetOk:"Confirm", notePh:"Note: feel, setup, pain…", noteLbl:"Note {x}",
  postpone:"Postpone “{x}” to tomorrow", finish:"Finish workout", close:"Close",
  delSess:"Delete this workout", delAsk:"Delete this workout and its sets?", delYes:"Delete", keep:"Keep",
  unknownSess:"The workout “{x}” no longer exists in your program. You can delete it from the history.", unknown:"Unknown workout",
@@ -229,7 +232,7 @@ en:{
  next:"Next workout in the rotation", lastSess:"Last workout: {s}, {d}", none:"No workout recorded yet.",
  startX:"Start {x}", orOther:"Or pick another workout", orOtherInstead:"Or start another workout instead",
  welcomeT:"Which split do you want to do?", welcomeB:"Pick a split type to start. You can change everything afterwards: workouts, exercises, number of sets, supersets.",
- tplPPL:"Push / Pull / Legs (3 workouts)", tplUL:"Upper / Lower body (2 workouts)", tplFB:"Full body (1 workout)", tplS3:"Chest/back, shoulders/arms, legs (3 workouts)", tplEmpty:"Empty program (I build it myself)",
+ tplPPL:"Push / Pull / Legs (3 workouts)", tplUL:"Upper / Lower body (2 workouts)", tplFB:"Full body (1 workout)", tplS3:"Chest/back, shoulders/arms, legs (3 workouts)", tplEmpty:"Custom program",
  histEmpty:"No workout recorded. Start the first one from the Workout tab.", sets:"sets",
  backup:"Your workouts are only stored on this device. Export them from time to time to have a backup.", exportBtn:"Export",
  exercise:"Exercise", maxLoad:"Max weight ({u})", e1rm:"Estimated 1RM", sessions:"Workouts",
@@ -260,14 +263,14 @@ en:{
  suStep:"Workout {i} of {n}", suHelp:"Choose how many exercises you want per muscle group, then pick each exercise from the menu. Everything stays editable here, and later in the Program tab.",
  suCount:"Exercises in this workout: {n}", suEx:"Exercise {n}", suOther:"Other exercise…", suOtherPh:"Exercise name", suNoEx:"No exercise for this group.", suLess:"One exercise less", suMore:"One exercise more",
  suAddGroup:"Add a muscle group", suAddGroupBtn:"Add", suNone:"Pick at least one exercise to validate.", suCustomReq:"Give a name to every “other” exercise.",
- suOk:"Validate this workout's organization", suPrev:"← Previous", suCancel:"Change split",
+ suFirst:"Start with", suPairHelp:"Each row is a superset: one biceps exercise chained with one triceps exercise.", suOk:"Validate this workout's organization", suPrev:"← Previous", suCancel:"Change split",
  up:"Move up", down:"Move down", months:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
 }};
 let lang = "fr";
 const t = (k, p) => { let s = (I18N[lang] && I18N[lang][k] !== undefined) ? I18N[lang][k] : I18N.fr[k]; if (typeof s !== "string") return s; if (p) for (const x in p) s = s.split("{" + x + "}").join(p[x]); return s; };
 
 /* ---------- Catalogue d'exercices et modèles de départ ---------- */
-const GROUPS = {chest:["Pecs","Chest"], back:["Dos","Back"], shoulders:["Épaules","Shoulders"], traps:["Trapèzes","Traps"], biceps:["Biceps","Biceps"], triceps:["Triceps","Triceps"], quads:["Quadriceps","Quads"], hams:["Ischios","Hamstrings"], glutes:["Fessiers","Glutes"], adductors:["Adducteurs","Adductors"], abductors:["Abducteurs","Abductors"], calves:["Mollets","Calves"], abs:["Abdominaux","Abs"], forearms:["Avant-bras","Forearms"]};
+const GROUPS = {chest:["Pecs","Chest"], back:["Dos","Back"], shoulders:["Épaules","Shoulders"], biceps:["Biceps","Biceps"], triceps:["Triceps","Triceps"], quads:["Quadriceps","Quads"], hams:["Ischios","Hamstrings"], glutes:["Fessiers","Glutes"], adductors:["Adducteurs","Adductors"], abductors:["Abducteurs","Abductors"], calves:["Mollets","Calves"], abs:["Abdominaux","Abs"], forearms:["Avant-bras","Forearms"]};
 const CAT = [ // [id, groupe, fr, en]
  ["bench","chest","Développé couché barre","Barbell bench press"], ["db_bench","chest","Développé couché haltères","Dumbbell bench press"], ["incline_bb","chest","Développé incliné barre","Incline barbell press"], ["inc_db","chest","Développé incliné haltères","Incline dumbbell press"],
  ["decline","chest","Développé décliné","Decline press"], ["db_flyes","chest","Écartés haltères","Dumbbell flyes"], ["cable_cross","chest","Écartés à la poulie","Cable crossover"], ["pec_deck","chest","Pec deck","Pec deck"],
@@ -277,7 +280,7 @@ const CAT = [ // [id, groupe, fr, en]
  ["pullups","back","Tractions","Pull-ups"], ["cable_lat","back","Grand dorsal à la poulie","Cable lat pull"], ["straight_arm","back","Tirage bras tendus","Straight-arm pulldown"], ["deadlift","back","Soulevé de terre","Deadlift"], ["back_machine","back","Rowing machine","Machine row"],
  ["ohp","shoulders","Développé militaire","Overhead press"], ["ohp_var","shoulders","Développé épaules","Shoulder press"], ["arnold","shoulders","Développé Arnold","Arnold press"], ["lat_raise","shoulders","Élévations latérales","Lateral raises"],
  ["cable_lat_raise","shoulders","Élévations latérales poulie","Cable lateral raises"], ["front_raise","shoulders","Élévations frontales","Front raises"], ["rev_fly","shoulders","Oiseau","Reverse fly"], ["cable_rear","shoulders","Arrière d'épaule à la poulie","Cable rear delt fly"], ["face","shoulders","Face pull","Face pull"],
- ["shrugs","traps","Trapèzes","Shrugs"], ["upright","traps","Tirage menton","Upright row"],
+ ["shrugs","shoulders","Trapèzes (haussements)","Shrugs"], ["upright","shoulders","Tirage menton","Upright row"],
  ["curl_stand","biceps","Curl haltères debout","Standing dumbbell curl"], ["curl_db","biceps","Curl haltères","Dumbbell curl"], ["curl_bar","biceps","Curl barre","Barbell curl"], ["scott","biceps","Curl Scott haltères","Dumbbell preacher curl"],
  ["conc_curl","biceps","Curl concentré assis","Seated concentration curl"], ["hammer","biceps","Curl marteau","Hammer curl"], ["incline_curl","biceps","Curl incliné","Incline curl"], ["cable_curl","biceps","Curl poulie","Cable curl"],
  ["towel_pd","triceps","Triceps poulie à la serviette","Towel cable triceps pushdown"], ["pushdown","triceps","Extension triceps poulie","Triceps pushdown"], ["skull","triceps","Barre au front","Skullcrusher"], ["lying_ext","triceps","Extensions triceps allongé","Lying triceps extension"],
@@ -297,7 +300,7 @@ const VAR_BARRE = [["Barre","Barbell"], ["Haltères","Dumbbells"]];
 const SETUP_TPL = {
  s3:[
   {n:["Pecs / Dos","Chest / Back"], g:[["chest",["incline_bb","db_bench","db_flyes","pullover"]], ["back",["wide_pd","close_pd","close_row","cable_lat"]]]},
-  {n:["Épaules / Bras","Shoulders / Arms"], g:[["shoulders",["rev_fly","cable_rear",["lat_raise",{light:true}],["ohp_var",{variants:true}]]], ["traps",["shrugs"]], ["biceps",["curl_stand","scott","conc_curl"]], ["triceps",["towel_pd","skull","lying_ext"]]], pair:["biceps","triceps"], splitAt:"biceps", p:[["Épaules","Bras"],["Shoulders","Arms"]]},
+  {n:["Épaules / Bras","Shoulders / Arms"], g:[["shoulders",["rev_fly","cable_rear",["lat_raise",{light:true}],["ohp_var",{variants:true}],"shrugs"]], ["biceps",["curl_stand","scott","conc_curl"]], ["triceps",["towel_pd","skull","lying_ext"]]], pair:["biceps","triceps"], splitAt:"biceps", p:[["Épaules","Bras"],["Shoulders","Arms"]]},
   {n:["Cuisses","Legs"], g:[["hams",["lc_single","lc_lying",["sldl",{optional:true}]]], ["quads",["leg_ext","hack"]], ["adductors",["adduct"]], ["abductors",["abduct"]], ["calves",["calf"]]]}],
  ppl:[
   {n:["Push","Push"], g:[["chest",["bench","inc_db"]], ["shoulders",["ohp","lat_raise"]], ["triceps",["pushdown"]]]},
@@ -351,6 +354,8 @@ function sanitize(o) {
       const e = w.entries[k]; if (!IDRE.test(k) || !e || typeof e !== "object") continue;
       const en = {n:sn(e.n, 60), g:sn(e.g, 30), warm:cs(e.warm), sets:cs(e.sets)};
       if (e.light) en.light = cs(e.light);
+      if (Number.isInteger(e.x) && e.x !== 0) en.x = Math.max(-8, Math.min(e.x, 10));
+      if (Number.isInteger(e.xw) && e.xw !== 0) en.xw = Math.max(-4, Math.min(e.xw, 4));
       if (typeof e.v === "string" && IDRE.test(e.v)) en.v = e.v;
       if (typeof e.note === "string") en.note = e.note.slice(0, 500);
       c.entries[k] = en;
@@ -398,7 +403,7 @@ const setTxt = s => fmt(s.w) + " × " + fmt(s.r) + (s.l ? " + " + fmt(s.l.w) + "
 const padArr = (a, n) => Array.from({length:n}, (_, i) => (a && a[i]) || {w:null,r:null});
 function lastFilled(a) { let k = -1; (a || []).forEach((s, i) => { if (isFilled(s)) k = i; }); return k + 1; }
 function viewEntry(w, ex) {
-  const en = (w.entries && w.entries[ex.id]) || {}, ns = Math.max(ex.sets, lastFilled(en.sets)), nw = Math.max(ex.warm, lastFilled(en.warm));
+  const en = (w.entries && w.entries[ex.id]) || {}, ns = Math.max(ex.sets + (en.x || 0), lastFilled(en.sets), 1), nw = Math.max(ex.warm + (en.xw || 0), lastFilled(en.warm));
   const v = {v:en.v, note:en.note, warm:padArr(en.warm, nw), sets:padArr(en.sets, ns)};
   if (ex.light) v.light = padArr(en.light, ns);
   return v;
@@ -518,23 +523,28 @@ function exCard(id, w, ex) {
   let h = '<div class="card" data-ex="' + esc(ex.id) + '"><div class="row between"><h3>' + esc(ex.name) + '</h3><span class="row">' +
     (ex.optional ? '<span class="chip">' + esc(t("optional")) + "</span>" : "") + '<span class="chip good" data-rec hidden>' + esc(t("record")) + "</span></span></div>";
   if (ex.variants.length) h += '<div class="seg">' + ex.variants.map(v => '<button data-variant="' + esc(v.id) + '" aria-pressed="' + ((en.v || ex.variants[0].id) === v.id) + '">' + esc(v.label) + "</button>").join("") + "</div>";
-  const ln = lastNote(key, id);
-  h += '<textarea data-note rows="1" maxlength="500" placeholder="' + esc(t("notePh")) + '" aria-label="' + esc(t("noteLbl", {x:ex.name})) + '">' + esc(en.note || "") + "</textarea>";
-  if (ln) h += '<div class="note small"><b>' + esc(t("noteAt", {d:fdate(ln.date)})) + "</b> " + esc(ln.text) + "</div>";
   h += '<div data-info>' + infoHtml(ad) + "</div>";
   h += '<div class="sets"><span></span><span class="hd">' + esc(t("wu", {u:S.unit})) + '</span><span class="hd">' + esc(t("reps")) + "</span>";
+  const canDel = rk => (rk[0] === "s" && +rk.slice(1) >= 3) || (rk[0] === "w" && +rk.slice(1) >= 1);
+  const TRASH = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></svg>';
   const row = (lb, set, rk, warm) => {
     const lock = isFilled(set) && !unlocked.has(id + "|" + ex.id + "|" + rk), low = lock && rk[0] === "s" && set.r < R.low;
     const at = (lock ? " readonly" : "") + ' class="' + (warm ? "warm" : "") + (lock ? " locked" : "");
     const base = ' type="text" inputmode="decimal" autocomplete="off" data-set="' + rk + '" ';
     return '<span class="lb' + (warm ? " w" : "") + '">' + esc(lb) + "</span>" +
       "<input" + base + at + '" id="i-' + esc(ex.id) + "-" + rk + '-w" data-f="w" value="' + fmt(set.w) + '" placeholder="' + (!warm && ad.w !== undefined ? fmt(ad.w) : "") + '" aria-label="' + esc(ex.name + " " + lb) + '">' +
-      "<input" + base + at + (low ? " low" : "") + '" id="i-' + esc(ex.id) + "-" + rk + '-r" data-f="r" value="' + fmt(set.r) + '" aria-label="' + esc(ex.name + " " + lb) + ' reps">';
+      (canDel(rk) ? '<span class="rcell">' : "") +
+      "<input" + base + at + (low ? " low" : "") + '" id="i-' + esc(ex.id) + "-" + rk + '-r" data-f="r" value="' + fmt(set.r) + '" aria-label="' + esc(ex.name + " " + lb) + ' reps">' +
+      (canDel(rk) ? '<button class="ib" data-act="delset" data-exid="' + esc(ex.id) + '" data-k="' + rk[0] + '" data-i="' + rk.slice(1) + '" aria-label="' + esc(t(rk[0] === "w" ? "delWarm" : "delSet", {n:+rk.slice(1) + 1})) + '">' + TRASH + "</button></span>" : "");
   };
   en.warm.forEach((s, i) => { h += row(t("warm", {n:i + 1}), s, "w" + i, true); });
   en.sets.forEach((s, i) => { h += row(String(i + 1), s, "s" + i, false); if (ex.light) h += row(t("light", {n:i + 1}), en.light[i], "l" + i, true); });
   h += "</div>";
   if (ex.light) h += '<div class="small muted">' + esc(t("lightHelp")) + "</div>";
+  h += '<button class="btn block" data-act="addset" data-exid="' + esc(ex.id) + '">' + esc(t("addSet")) + "</button>";
+  const ln = lastNote(key, id);
+  if (ln) h += '<div class="note small"><b>' + esc(t("noteAt", {d:fdate(ln.date)})) + "</b> " + esc(ln.text) + "</div>";
+  h += '<textarea data-note rows="1" maxlength="500" placeholder="' + esc(t("notePh")) + '" aria-label="' + esc(t("noteLbl", {x:ex.name})) + '">' + esc(en.note || "") + "</textarea>";
   return h + "</div>";
 }
 /* Assistant après le choix d'un split : combien d'exercices par groupe musculaire, puis chaque exercice dans un menu */
@@ -544,7 +554,7 @@ function startSetup(k) {
     name:sd.n[i], pair:sd.pair || null, splitAt:sd.splitAt || null, p1:sd.p ? sd.p[i][0] : "", p2:sd.p ? sd.p[i][1] : "",
     groups:sd.g.map(g => ({gid:g[0], slots:g[1].map(x => { const a = Array.isArray(x) ? x : [x]; return {pick:a[0], custom:"", attrs:a[1] || null}; })}))
   }))};
-  render(); window.scrollTo(0, 0);
+  setup.sess.forEach(suEqualize); render(); window.scrollTo(0, 0);
 }
 const catName = c => c[lang === "en" ? 3 : 2];
 function suValid() { const s = setup.sess[setup.i]; let n = 0, ok = true; s.groups.forEach(g => g.slots.forEach(sl => { n++; if (sl.pick === "__custom" && !sl.custom.trim()) ok = false; })); return {n, ok:ok && n > 0, custom:!ok}; }
@@ -554,17 +564,41 @@ function suNewSlot(s, g) {
   return {pick:free ? free[0] : "__custom", custom:"", attrs:null};
 }
 function suStatus(v) { return v.n === 0 ? t("suNone") : v.custom ? t("suCustomReq") : ""; }
+function pairOf(s) { return s.groups.some(g => g.gid === "biceps") && s.groups.some(g => g.gid === "triceps") ? ["biceps", "triceps"] : null; }
+function suEqualize(s) {
+  const pr = pairOf(s); if (!pr) return;
+  const gs = pr.map(id => s.groups.find(g => g.gid === id)), n = Math.max(gs[0].slots.length, gs[1].slots.length);
+  gs.forEach(g => { while (g.slots.length < n) g.slots.push(suNewSlot(s, g)); });
+}
+function suSelect(gx, k, g, sl, label) {
+  return '<label class="f">' + esc(label) + '<select data-slot="' + gx + ":" + k + '">' + CAT.filter(c => c[1] === g.gid).map(c => '<option value="' + c[0] + '"' + (sl.pick === c[0] ? " selected" : "") + ">" + esc(catName(c)) + "</option>").join("") + '<option value="__custom"' + (sl.pick === "__custom" ? " selected" : "") + ">" + esc(t("suOther")) + "</option></select></label>" +
+    (sl.pick === "__custom" ? '<input type="text" maxlength="60" data-cust="' + gx + ":" + k + '" value="' + esc(sl.custom) + '" placeholder="' + esc(t("suOtherPh")) + '" aria-label="' + esc(t("suOtherPh")) + '">' : "");
+}
+function suStepper(gx, len) {
+  return '<span class="row"><button class="ib" data-act="su-less" data-gx="' + gx + '" aria-label="' + esc(t("suLess")) + '"' + (len === 0 ? " disabled" : "") + '>−</button><b class="num" style="min-width:24px;text-align:center">' + len + '</b><button class="ib" data-act="su-more" data-gx="' + gx + '" aria-label="' + esc(t("suMore")) + '"' + (len >= 8 ? " disabled" : "") + ">+</button></span>";
+}
 function renderSetup() {
-  const si = setup.i, s = setup.sess[si], n = setup.sess.length, v = suValid(), gi = lang === "en" ? 1 : 0;
+  const si = setup.i, s = setup.sess[si], n = setup.sess.length, v = suValid(), gi = lang === "en" ? 1 : 0, pr = pairOf(s);
+  const px = pr ? pr.map(id => s.groups.findIndex(g => g.gid === id)) : null;
   let h = '<div class="card"><span class="small muted">' + esc(t("suStep", {i:si + 1, n})) + "</span><h2>" + esc(s.name) + '</h2><span class="small muted">' + esc(t("suHelp")) + "</span></div>";
+  let top = "";
+  const ih = s.groups.findIndex(g => g.gid === "hams"), iq = s.groups.findIndex(g => g.gid === "quads");
+  if (ih >= 0 && iq >= 0) { const first = ih < iq ? "hams" : "quads"; top = '<div class="card"><b>' + esc(t("suFirst")) + '</b><div class="row">' + ["hams", "quads"].map(x => '<button class="btn grow' + (first === x ? " primary" : "") + '" data-act="su-first" data-g="' + x + '" aria-pressed="' + (first === x) + '">' + esc(GROUPS[x][gi]) + "</button>").join("") + "</div></div>"; }
+  h += top;
   s.groups.forEach((g, gx) => {
-    h += '<div class="card"><div class="row between"><h3>' + esc(GROUPS[g.gid][gi]) + '</h3><span class="row"><button class="ib" data-act="su-less" data-gx="' + gx + '" aria-label="' + esc(t("suLess")) + '"' + (g.slots.length === 0 ? " disabled" : "") + '>−</button><b class="num" style="min-width:24px;text-align:center">' + g.slots.length + '</b><button class="ib" data-act="su-more" data-gx="' + gx + '" aria-label="' + esc(t("suMore")) + '"' + (g.slots.length >= 8 ? " disabled" : "") + ">+</button></span></div>";
+    if (px && gx === px[1] && px[1] > px[0]) return;
+    if (px && gx === px[0] && px[0] > px[1]) return;
+    if (px && gx === Math.min(px[0], px[1])) {
+      const ga = s.groups[px[0]], gb = s.groups[px[1]], cnt = ga.slots.length;
+      h += '<div class="card"><div class="row between"><h3>' + esc(GROUPS[ga.gid][gi] + " + " + GROUPS[gb.gid][gi]) + "</h3>" + suStepper(gx, cnt) + '</div><span class="small muted">' + esc(t("suPairHelp")) + "</span>";
+      if (!cnt) h += '<span class="small muted">' + esc(t("suNoEx")) + "</span>";
+      for (let k = 0; k < cnt; k++) h += '<div class="biset"><span class="tag">' + esc(t("biset") + " " + (k + 1)) + "</span>" + suSelect(px[0], k, ga, ga.slots[k], GROUPS[ga.gid][gi]) + suSelect(px[1], k, gb, gb.slots[k], GROUPS[gb.gid][gi]) + "</div>";
+      h += "</div>"; return;
+    }
+    h += '<div class="card"><div class="row between"><h3>' + esc(GROUPS[g.gid][gi]) + "</h3>" + suStepper(gx, g.slots.length) + "</div>";
     if (!g.slots.length) h += '<span class="small muted">' + esc(t("suNoEx")) + "</span>";
-    g.slots.forEach((sl, k) => {
-      h += '<label class="f">' + esc(t("suEx", {n:k + 1})) + '<select data-slot="' + gx + ":" + k + '">' + CAT.filter(c => c[1] === g.gid).map(c => '<option value="' + c[0] + '"' + (sl.pick === c[0] ? " selected" : "") + ">" + esc(catName(c)) + "</option>").join("") + '<option value="__custom"' + (sl.pick === "__custom" ? " selected" : "") + ">" + esc(t("suOther")) + "</option></select></label>";
-      if (sl.pick === "__custom") h += '<input type="text" maxlength="60" data-cust="' + gx + ":" + k + '" value="' + esc(sl.custom) + '" placeholder="' + esc(t("suOtherPh")) + '" aria-label="' + esc(t("suOtherPh")) + '">';
-    });
-    h = h.replace(/$/, "") + "</div>";
+    g.slots.forEach((sl, k) => { h += suSelect(gx, k, g, sl, t("suEx", {n:k + 1})); });
+    h += "</div>";
   });
   const free = Object.keys(GROUPS).filter(x => !s.groups.some(g => g.gid === x));
   if (free.length) h += '<div class="card"><label class="f">' + esc(t("suAddGroup")) + '<select id="su-newgrp">' + free.map(x => '<option value="' + x + '">' + esc(GROUPS[x][gi]) + "</option>").join("") + '</select></label><button class="btn block" data-act="su-addgrp">' + esc(t("suAddGroupBtn")) + "</button></div>";
@@ -584,7 +618,7 @@ function buildSetupSession(sd) {
     e._g = gid; return e;
   };
   sd.groups.forEach(g => { by[g.gid] = g.slots.map(sl => mk(g.gid, sl)); });
-  const ex = [], done = {}, pr = sd.pair;
+  const ex = [], done = {}, pr = pairOf(sd);
   sd.groups.forEach(g => {
     if (done[g.gid]) return;
     if (pr && pr.indexOf(g.gid) >= 0 && by[pr[0]] && by[pr[1]]) {
@@ -722,7 +756,7 @@ function closeDlg() { dlg.hidden = true; dlgYes = null; dlgC.innerHTML = ""; pen
 function askConfirm(title, body, yesLabel, danger, fn) {
   openDlg('<h3>' + esc(title) + '</h3>' + (body ? '<p class="small muted">' + esc(body) + "</p>" : "") + '<div class="row end"><button class="btn" data-d="no">' + esc(t("cancel")) + '</button><button class="btn ' + (danger ? "red" : "primary") + '" data-d="yes">' + esc(yesLabel) + "</button></div>", fn);
 }
-let pendingUnlock = null, exEdit = null;
+let pendingUnlock = null, exEdit = null, pendingAdd = null;
 function askUnlock(id, exId, rk, f) {
   const set = entrySet(id, exId, rk) || {}, ex = exOf(exId), i = +rk.slice(1) + 1;
   pendingUnlock = {id, exId, rk, f:f || "r"};
@@ -747,6 +781,13 @@ dlg.addEventListener("click", e => {
     unlocked.forEach(k => { const q = k.split("|"), c = app.querySelector('[data-ex="' + q[1] + '"]'); if (c && q[0] === p.id && isFilled(entrySet(p.id, q[1], q[2]))) setRowLock(c, q[2], true); });
     unlocked.clear(); unlocked.add(p.id + "|" + p.exId + "|" + p.rk); setRowLock(card, p.rk, false);
     const r = document.getElementById("i-" + p.exId + "-" + p.rk + "-" + p.f); if (r) r.focus();
+  }
+  else if (d === "addkind") {
+    const p = pendingAdd, kind = b.dataset.kind; pendingAdd = null; closeDlg();
+    const w = p && S.workouts[p.id], ex = p && exOf(p.exId); if (!w || !ex || activeWorkout() !== p.id) return;
+    const en = ensureEntry(w, ex);
+    if (kind === "w") en.xw = Math.min(4, (en.xw || 0) + 1); else en.x = Math.min(10, (en.x || 0) + 1);
+    persistNow(); render();
   }
   else if (d === "ex-save") saveEx();
   else if (d === "ex-del") { const s = sessOf(exEdit.sid), ex = s && s.ex[exEdit.i]; if (ex) { const sid = exEdit.sid, i = exEdit.i; closeDlg(); askConfirm(t("exDel"), t("exDelAsk", {x:ex.name}), t("delYes"), true, () => { s.ex.splice(i, 1); normalize(); persistNow(); render(); }); } }
@@ -888,9 +929,19 @@ app.addEventListener("click", e => {
     const cur = setup.sess[setup.i];
     if (act === "su-cancel") { setup = null; render(); window.scrollTo(0, 0); }
     else if (act === "su-prev") { setup.i = Math.max(0, setup.i - 1); render(); window.scrollTo(0, 0); }
-    else if (act === "su-more") { const g = cur.groups[+d.gx]; if (g.slots.length < 8) { g.slots.push(suNewSlot(cur, g)); render(); } }
-    else if (act === "su-less") { const g = cur.groups[+d.gx]; g.slots.pop(); render(); }
-    else if (act === "su-addgrp") { const sel = document.getElementById("su-newgrp"); if (sel && sel.value) { const g = {gid:sel.value, slots:[]}; g.slots.push(suNewSlot(cur, g)); cur.groups.push(g); render(); } }
+    else if (act === "su-first") {
+      const ih = cur.groups.findIndex(g => g.gid === "hams"), iq = cur.groups.findIndex(g => g.gid === "quads");
+      if (ih >= 0 && iq >= 0 && ((d.g === "hams") !== (ih < iq))) { const tmp = cur.groups[ih]; cur.groups[ih] = cur.groups[iq]; cur.groups[iq] = tmp; render(); }
+    }
+    else if (act === "su-more") {
+      const g = cur.groups[+d.gx], pr = pairOf(cur), gs = pr && pr.indexOf(g.gid) >= 0 ? cur.groups.filter(x => pr.indexOf(x.gid) >= 0) : [g];
+      if (g.slots.length < 8) { gs.forEach(x => x.slots.push(suNewSlot(cur, x))); render(); }
+    }
+    else if (act === "su-less") {
+      const g = cur.groups[+d.gx], pr = pairOf(cur), gs = pr && pr.indexOf(g.gid) >= 0 ? cur.groups.filter(x => pr.indexOf(x.gid) >= 0) : [g];
+      gs.forEach(x => x.slots.pop()); render();
+    }
+    else if (act === "su-addgrp") { const sel = document.getElementById("su-newgrp"); if (sel && sel.value) { const g = {gid:sel.value, slots:[]}; g.slots.push(suNewSlot(cur, g)); cur.groups.push(g); suEqualize(cur); render(); } }
     else if (act === "su-ok") { if (!suValid().ok) return; if (setup.i < setup.sess.length - 1) { setup.i++; render(); window.scrollTo(0, 0); } else finishSetup(); }
     return;
   }
@@ -918,6 +969,27 @@ app.addEventListener("click", e => {
   if (act === "postpone") {
     const w = S.workouts[id], s = sessOf(w.type), sp = s && splitOf(s); if (!sp) return;
     w.p2 = blocksOf(s).slice(sp.after).flat().map(e => e.id); w.paused = true; w.pausedAt = Date.now(); openId = null; persistNow(); render(); window.scrollTo(0, 0); return;
+  }
+  if (act === "addset") {
+    const w = S.workouts[id], ex = exOf(d.exid); if (!w || !ex) return;
+    askConfirm(t("addSetT"), t("addSetB"), t("addSetOk"), false, () => {
+      pendingAdd = {id, exId:ex.id};
+      openDlg("<h3>" + esc(t("addKindT")) + '</h3><div class="row" style="flex-direction:column;align-items:stretch"><button class="btn primary" data-d="addkind" data-kind="s">' + esc(t("addKindS")) + '</button><button class="btn" data-d="addkind" data-kind="w">' + esc(t("addKindW")) + '</button></div><div class="row end"><button class="btn" data-d="no">' + esc(t("cancel")) + "</button></div>");
+    });
+    return;
+  }
+  if (act === "delset") {
+    const w = S.workouts[id], ex = exOf(d.exid), i = +d.i, wu = d.k === "w"; if (!w || !ex || !(i >= (wu ? 1 : 3))) return;
+    const doDel = () => {
+      const en = ensureEntry(w, ex);
+      if (wu) { en.warm.splice(i, 1); en.xw = (en.xw || 0) - 1; }
+      else { en.sets.splice(i, 1); if (en.light) en.light.splice(i, 1); en.x = (en.x || 0) - 1; if (!en.x) delete en.x; }
+      persistNow(); render();
+    };
+    const cur = viewEntry(w, ex);
+    const filled = wu ? isFilled(cur.warm[i]) : (isFilled(cur.sets[i]) || (cur.light && isFilled(cur.light[i])));
+    askConfirm(t(wu ? "delWarmT" : "delSetT"), t(filled ? "delSetB" : "delSetB2"), t("delSetOk"), true, doDel);
+    return;
   }
   if (act === "showall") { showAll = !showAll; render(); return; }
   if (act === "finish") { const w = S.workouts[id]; w.paused = false; w.done = true; w.endedAt = Date.now(); openId = null; persistNow(); render(); window.scrollTo(0, 0); }

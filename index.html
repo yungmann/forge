@@ -20,6 +20,7 @@
   --good-bg:#DDF1E6; --warn-bg:#FBEBCF; --accent-bg:#DFE8FD; --bad-bg:#FBE3E0;
   --display:"Arial Narrow","Helvetica Neue",ui-sans-serif,system-ui,sans-serif;
   --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --shadow:0 1px 2px rgba(16,24,40,.07),0 2px 8px rgba(16,24,40,.05); --shadow-btn:0 1px 2px rgba(16,24,40,.10); --shadow-acc:0 3px 10px rgba(29,78,216,.30);
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
@@ -27,6 +28,7 @@
     --bg:#0E1115; --surface:#171B21; --sunk:#1F242C; --ink:#EEF1F5; --muted:#98A2B0; --line:#2C333D;
     --accent:#7C9DFF; --on-accent:#0B1020; --good:#5FD39A; --warn:#F2B84B; --bad:#FF8A7A;
     --good-bg:#143326; --warn-bg:#3A2C0E; --accent-bg:#1B2748; --bad-bg:#3D1A16;
+    --shadow:none; --shadow-btn:none; --shadow-acc:0 3px 12px rgba(124,157,255,.25);
     color-scheme:dark;
   }
 }
@@ -34,6 +36,7 @@
   --bg:#0E1115; --surface:#171B21; --sunk:#1F242C; --ink:#EEF1F5; --muted:#98A2B0; --line:#2C333D;
   --accent:#7C9DFF; --on-accent:#0B1020; --good:#5FD39A; --warn:#F2B84B; --bad:#FF8A7A;
   --good-bg:#143326; --warn-bg:#3A2C0E; --accent-bg:#1B2748; --bad-bg:#3D1A16;
+  --shadow:none; --shadow-btn:none; --shadow-acc:0 3px 12px rgba(124,157,255,.25);
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -41,17 +44,19 @@
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.4;-webkit-text-size-adjust:100%}
 .wrap{max-width:560px;margin:0 auto;padding:0 16px calc(64px + env(safe-area-inset-bottom))}
-header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(12px + env(safe-area-inset-top)) 0 8px;border-bottom:1px solid var(--line)}
-h1{font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:.02em;text-transform:uppercase;margin:0 0 8px}
-h2{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:.02em;text-transform:uppercase;margin:0;text-wrap:balance}
-h3{font-family:var(--display);font-weight:700;font-size:19px;margin:0;letter-spacing:.01em}
-.tabs{display:flex;gap:6px}
-.tabs button{flex:1;min-width:0;font:600 14px var(--body);padding:10px 2px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--muted)}
-.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-main{display:flex;flex-direction:column;gap:12px;padding-top:12px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px}
-.biset{border-left:4px solid var(--accent);border-radius:10px;display:flex;flex-direction:column;gap:8px;padding-left:8px}
-.biset>.tag{font:600 13px var(--body);color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(14px + env(safe-area-inset-top)) 0 12px;border-bottom:1px solid var(--line)}
+h1{font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:.08em;text-transform:uppercase;margin:0;display:flex;align-items:center;gap:10px}
+header>.row{margin-bottom:12px}
+h1::before{content:"";width:6px;height:24px;border-radius:3px;background:var(--accent)}
+h2{font-family:var(--display);font-weight:800;font-size:24px;line-height:1.15;letter-spacing:.02em;text-transform:uppercase;margin:0;text-wrap:balance}
+h3{font-family:var(--display);font-weight:700;font-size:20px;line-height:1.2;margin:0;letter-spacing:.01em}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--sunk);border:1px solid var(--line)}
+.tabs button{flex:1;min-width:0;font:600 13.5px var(--body);padding:11px 0;border-radius:10px;border:0;background:transparent;color:var(--muted)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);box-shadow:var(--shadow-btn)}
+main{display:flex;flex-direction:column;gap:16px;padding-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow)}
+.biset{border-left:4px solid var(--accent);border-radius:4px 14px 14px 4px;display:flex;flex-direction:column;gap:12px;padding-left:12px}
+.biset>.tag{font:700 12px var(--body);color:var(--accent);text-transform:uppercase;letter-spacing:.1em}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .between{justify-content:space-between}
 .grow{flex:1;min-width:0}
@@ -62,48 +67,49 @@ main{display:flex;flex-direction:column;gap:12px;padding-top:12px}
 .chip.good{background:var(--good-bg);color:var(--good)}
 .chip.warn{background:var(--warn-bg);color:var(--warn)}
 .chip.acc{background:var(--accent-bg);color:var(--accent)}
-.advice{font-size:14px;padding:8px 10px;border-radius:8px;background:var(--sunk);border-left:4px solid var(--line)}
+.advice{font-size:14px;padding:10px 12px;border-radius:10px;background:var(--sunk);border-left:4px solid var(--line)}
 .advice.up{border-left-color:var(--good);background:var(--good-bg)}
 .advice.push{border-left-color:var(--warn);background:var(--warn-bg)}
-.sets{display:grid;grid-template-columns:34px 1fr 1fr;gap:6px 8px;align-items:center}
-.sets .hd{font:600 12px var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.sets{display:grid;grid-template-columns:34px 1fr 1fr;gap:8px 10px;align-items:center;padding-top:4px}
+.sets .hd{font:700 11px var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .sets .rcell{display:flex;gap:6px;align-items:center;min-width:0}
 .sets .rcell input{flex:1;min-width:0;width:auto}
-.sets .rcell .ib{flex:none;padding:0;width:36px;height:44px;display:flex;align-items:center;justify-content:center}
+.sets .rcell .ib{flex:none;padding:0;width:40px;height:48px;display:flex;align-items:center;justify-content:center}
 .sets .lb{font:700 18px var(--display);color:var(--muted);text-align:center}
 .sets .lb.w{font-size:13px}
 input,select,button,textarea{font-family:var(--body)}
-input[type=text],input[type=date],input[type=number],select{width:100%;min-width:0;font-size:18px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--sunk);color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=text],input[type=date],input[type=number],select{width:100%;min-width:0;min-height:48px;font-size:18px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--sunk);color:var(--ink);font-variant-numeric:tabular-nums}
 input.warm{opacity:.75}
 input.locked{background:transparent;border-color:transparent;font-weight:600;opacity:1;cursor:pointer}
 input.locked[data-f="r"]{background:var(--good-bg);border-color:var(--good);color:var(--good)}
 input.locked[data-f="r"].low{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
-textarea{width:100%;min-width:0;min-height:44px;font:15px var(--body);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--sunk);color:var(--ink);resize:vertical}
-.note{font-size:14px;padding:8px 10px;border-radius:8px;border:1px dashed var(--line);white-space:pre-wrap;overflow-wrap:anywhere}
+textarea{width:100%;min-width:0;min-height:48px;font:15px var(--body);padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--sunk);color:var(--ink);resize:vertical}
+.note{font-size:14px;padding:10px 12px;border-radius:10px;border:1px dashed var(--line);white-space:pre-wrap;overflow-wrap:anywhere}
 .note b{font-weight:600}
 textarea:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
-.btn{font:600 16px var(--body);padding:12px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
-.btn.sm{font-size:14px;padding:8px 10px}
-.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
-.btn.danger{color:var(--bad)}
-.btn.red{color:var(--bad);border-color:var(--bad);background:var(--bad-bg)}
+.btn{font:600 16px var(--body);min-height:48px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:var(--shadow-btn)}
+.btn.sm{font-size:14px;min-height:40px;padding:8px 12px}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-size:17px;font-weight:700;min-height:54px;box-shadow:var(--shadow-acc)}
+.btn.ghost{background:transparent;box-shadow:none;border:1.5px dashed color-mix(in srgb,var(--accent) 55%,transparent);color:var(--accent)}
+.btn.danger{background:transparent;box-shadow:none;color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
+.btn.red{color:var(--bad);border-color:var(--bad);background:var(--bad-bg);box-shadow:none}
 .btn.block{width:100%}
 .btn[disabled]{opacity:.45}
-.ib{font:600 15px var(--body);min-width:38px;padding:8px 6px;border-radius:8px;border:1px solid var(--line);background:var(--sunk);color:var(--ink)}
+.ib{font:600 18px var(--body);min-width:44px;min-height:44px;padding:8px 6px;border-radius:10px;border:1px solid var(--line);background:var(--sunk);color:var(--ink)}
 .seg{display:flex;gap:6px}
-.seg button{flex:1;font:600 14px var(--body);padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--sunk);color:var(--muted)}
+.seg button{flex:1;font:600 14px var(--body);min-height:44px;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--sunk);color:var(--muted)}
 .seg button[aria-pressed="true"]{background:var(--accent-bg);color:var(--accent);border-color:var(--accent)}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.tile{background:var(--sunk);border-radius:8px;padding:10px}
+.tile{background:var(--sunk);border-radius:12px;padding:12px}
 .tile b{display:block;font:700 26px var(--display);font-variant-numeric:tabular-nums}
 .tile span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
 th,td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--line)}
 th:first-child,td:first-child{text-align:left}
 th{font:600 12px var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-.banner{font-size:14px;padding:10px 12px;border-radius:8px;background:var(--warn-bg);color:var(--warn)}
+.banner{font-size:14px;padding:14px;border-radius:12px;background:var(--warn-bg);color:var(--warn)}
 .banner.err{background:var(--sunk);color:var(--bad);border:1px solid var(--bad)}
-.hist{display:flex;justify-content:space-between;gap:8px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 0;color:var(--ink);font-size:16px}
+.hist{display:flex;justify-content:space-between;gap:8px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:16px 0;color:var(--ink);font-size:16px}
 .hist:last-child{border-bottom:0}
 svg text{font-family:var(--body);font-size:11px;fill:var(--muted)}
 #save{font-size:12px;color:var(--muted);white-space:nowrap;text-align:right}
@@ -115,11 +121,16 @@ svg text{font-family:var(--body);font-size:11px;fill:var(--muted)}
 label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
 label.chk{display:flex;gap:10px;align-items:center;font-size:15px}
 label.chk input{width:22px;height:22px;flex:none}
-.exrow{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.exrow{display:flex;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .exrow:last-child{border-bottom:0}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .three label.f{justify-content:flex-end}
-hr{border:0;border-top:1px solid var(--line);width:100%;margin:0}
+hr{border:0;border-top:1px solid var(--line);width:100%;margin:4px 0}
+details.help{font-size:13px;color:var(--muted)}
+details.help summary{cursor:pointer;font-weight:600;color:var(--accent);padding:4px 0}
+details.help p{margin:6px 0 0}
+main>.btn.primary{margin-top:8px}
+main>.btn.danger{margin-top:8px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -154,7 +165,7 @@ fr:{
  showFirst:"Afficher aussi « {x} »", hideFirst:"Masquer « {x} »",
  help:"É1, É2… = échauffements, hors statistiques. Séries de travail : {low} à {target} reps propres. Une ligne remplie se verrouille seule, reps en vert, ou en rouge sous {low} reps : touche-la pour la modifier. Dernière rep incomplète ou aidée : saisis une demi-rep, par exemple 7,5.",
  notesTitle:"Tes commentaires à relire", notesSub:"Dernier commentaire laissé sur chaque exercice de cette séance.", noteAt:"Commentaire du {d} :",
- delWarmT:"Supprimer cet échauffement ?", delSetB2:"Cette ligne sera retirée de la séance.", delWarm:"Supprimer l'échauffement {n}", delSet:"Supprimer la série {n}", delSetT:"Supprimer cette série ?", delSetB:"Les valeurs saisies seront effacées.", delSetOk:"Supprimer", addKindT:"Quel type de série ?", addKindS:"Série de travail", addKindW:"Série d'échauffement", addSet:"Ajouter une série", addSetT:"Série de travail en plus", addSetB:"Je te laisse faire cette fois-ci mais sache que ça sert à rien.", addSetOk:"Valider", notePh:"Commentaire : sensations, réglage, douleur…", noteLbl:"Commentaire {x}",
+ delWarmT:"Supprimer cet échauffement ?", delSetB2:"Cette ligne sera retirée de la séance.", delWarm:"Supprimer l'échauffement {n}", delSet:"Supprimer la série {n}", delSetT:"Supprimer cette série ?", delSetB:"Les valeurs saisies seront effacées.", delSetOk:"Supprimer", helpT:"Comment ça marche ?", addKindT:"Quel type de série ?", addKindS:"Série de travail", addKindW:"Série d'échauffement", addSet:"Ajouter une série", addSetT:"Série de travail en plus", addSetB:"Je te laisse faire cette fois-ci mais sache que ça sert à rien.", addSetOk:"Valider", notePh:"Commentaire : sensations, réglage, douleur…", noteLbl:"Commentaire {x}",
  postpone:"Repousser « {x} » à demain", finish:"Terminer la séance", close:"Fermer",
  delSess:"Supprimer cette séance", delAsk:"Supprimer cette séance et ses séries ?", delYes:"Supprimer", keep:"Garder",
  unknownSess:"La séance « {x} » n'existe plus dans ton programme. Tu peux la supprimer de l'historique.", unknown:"Séance inconnue",
@@ -173,7 +184,7 @@ fr:{
  welcomeT:"Quel split veux-tu faire ?", welcomeB:"Choisis un type de split pour démarrer. Tu pourras tout modifier ensuite : séances, exercices, nombre de séries, bi-sets.",
  tplPPL:"Push / Pull / Jambes (3 séances)", tplUL:"Haut / Bas du corps (2 séances)", tplFB:"Full body (1 séance)", tplS3:"Pecs/dos, épaules/bras, cuisses (3 séances)", tplEmpty:"Programme personnalisé",
  histEmpty:"Aucune séance enregistrée. Lance la première depuis l'onglet Séance.", sets:"séries",
- backup:"Tes séances ne sont stockées que sur cet appareil. Pense à les exporter pour avoir une sauvegarde.", exportBtn:"Exporter",
+ backup:"Tes séances ne sont stockées que sur cet appareil. Pense à les exporter pour avoir une sauvegarde.", exportBtn:"Partager ou exporter",
  exercise:"Exercice", maxLoad:"Charge max ({u})", e1rm:"1RM estimé", sessions:"Séances",
  e1rmNote:"1RM estimé par la formule d'Epley (charge × (1 + reps / 30)), meilleure série de travail de chaque séance. C'est une estimation : elle sert à comparer tes séances entre elles, pas à connaître ton vrai maximum.",
  chartNone:"La courbe apparaît à partir de 2 séances enregistrées sur cet exercice.", chartLbl:"Évolution du 1RM estimé",
@@ -197,7 +208,7 @@ fr:{
  ruleNote:"Sous le minimum, la case de reps passe en rouge. À « série complète × cible », l'app propose de viser « reps pour monter » à la même charge ; une fois celle-ci atteinte, elle propose d'augmenter la charge. Réglage par défaut de tous les exercices.",
  langT:"Langue", unitT:"Unité de charge", unitNote:"Changer l'unité ne convertit pas les valeurs déjà saisies.",
  dataT:"Données", dataNote:"Tout est stocké dans ce navigateur, sur cet appareil : rien n'est envoyé nulle part. Vider les données du navigateur ou supprimer l'app efface tout. Exporte régulièrement un fichier de sauvegarde.",
- lastExp:"Dernier export : {x}", never:"jamais", exportFile:"Exporter mes données", importFile:"Importer un fichier",
+ lastExp:"Dernier export : {x}", never:"jamais", exportFile:"Partager ou exporter mes données", importFile:"Importer un fichier",
  impBad:"Fichier illisible ou invalide : rien n'a été modifié.", impAsk:"Remplacer toutes les données actuelles par ce fichier ({s} séances enregistrées, {p} séances de programme) ?", impYes:"Remplacer",
  reset:"Tout effacer", resetAsk:"Effacer le programme et toutes les séances de cet appareil ? Fais d'abord un export si tu veux les garder.", resetYes:"Tout effacer",
  suStep:"Séance {i} sur {n}", suHelp:"Choisis combien d'exercices tu veux par groupe musculaire, puis sélectionne chaque exercice dans le menu. Tout reste modifiable ici, et plus tard dans l'onglet Programme.",
@@ -215,7 +226,7 @@ en:{
  showFirst:"Also show “{x}”", hideFirst:"Hide “{x}”",
  help:"W1, W2… = warm-ups, not counted in stats. Work sets: {low} to {target} clean reps. A filled row locks itself, reps in green, or red under {low} reps: tap it to edit. Last rep incomplete or assisted: enter a half rep, for example 7.5.",
  notesTitle:"Your notes to reread", notesSub:"Latest note left on each exercise of this workout.", noteAt:"Note from {d}:",
- delWarmT:"Delete this warm-up?", delSetB2:"This row will be removed from the workout.", delWarm:"Delete warm-up {n}", delSet:"Delete set {n}", delSetT:"Delete this set?", delSetB:"The values entered will be erased.", delSetOk:"Delete", addKindT:"Which type of set?", addKindS:"Working set", addKindW:"Warm-up set", addSet:"Add a set", addSetT:"Extra working set", addSetB:"I'll let you do it this time, but know that it's pointless.", addSetOk:"Confirm", notePh:"Note: feel, setup, pain…", noteLbl:"Note {x}",
+ delWarmT:"Delete this warm-up?", delSetB2:"This row will be removed from the workout.", delWarm:"Delete warm-up {n}", delSet:"Delete set {n}", delSetT:"Delete this set?", delSetB:"The values entered will be erased.", delSetOk:"Delete", helpT:"How does it work?", addKindT:"Which type of set?", addKindS:"Working set", addKindW:"Warm-up set", addSet:"Add a set", addSetT:"Extra working set", addSetB:"I'll let you do it this time, but know that it's pointless.", addSetOk:"Confirm", notePh:"Note: feel, setup, pain…", noteLbl:"Note {x}",
  postpone:"Postpone “{x}” to tomorrow", finish:"Finish workout", close:"Close",
  delSess:"Delete this workout", delAsk:"Delete this workout and its sets?", delYes:"Delete", keep:"Keep",
  unknownSess:"The workout “{x}” no longer exists in your program. You can delete it from the history.", unknown:"Unknown workout",
@@ -234,7 +245,7 @@ en:{
  welcomeT:"Which split do you want to do?", welcomeB:"Pick a split type to start. You can change everything afterwards: workouts, exercises, number of sets, supersets.",
  tplPPL:"Push / Pull / Legs (3 workouts)", tplUL:"Upper / Lower body (2 workouts)", tplFB:"Full body (1 workout)", tplS3:"Chest/back, shoulders/arms, legs (3 workouts)", tplEmpty:"Custom program",
  histEmpty:"No workout recorded. Start the first one from the Workout tab.", sets:"sets",
- backup:"Your workouts are only stored on this device. Export them from time to time to have a backup.", exportBtn:"Export",
+ backup:"Your workouts are only stored on this device. Export them from time to time to have a backup.", exportBtn:"Share or export",
  exercise:"Exercise", maxLoad:"Max weight ({u})", e1rm:"Estimated 1RM", sessions:"Workouts",
  e1rmNote:"1RM estimated with the Epley formula (weight × (1 + reps / 30)), best work set of each workout. It is an estimate: use it to compare your workouts with each other, not to know your true max.",
  chartNone:"The curve appears once 2 workouts are recorded for this exercise.", chartLbl:"Estimated 1RM over time",
@@ -257,7 +268,7 @@ en:{
  ruleNote:"Under the minimum, the reps cell turns red. At “all sets × target”, the app suggests aiming for “reps to raise” at the same weight; once reached, it suggests increasing the weight. Default for every exercise.",
  langT:"Language", unitT:"Weight unit", unitNote:"Changing the unit does not convert values already entered.",
  dataT:"Data", dataNote:"Everything is stored in this browser, on this device: nothing is sent anywhere. Clearing browser data or removing the app erases everything. Export a backup file regularly.",
- lastExp:"Last export: {x}", never:"never", exportFile:"Export my data", importFile:"Import a file",
+ lastExp:"Last export: {x}", never:"never", exportFile:"Share or export my data", importFile:"Import a file",
  impBad:"Unreadable or invalid file: nothing was changed.", impAsk:"Replace all current data with this file ({s} recorded workouts, {p} program workouts)?", impYes:"Replace",
  reset:"Erase everything", resetAsk:"Erase the program and all workouts on this device? Export first if you want to keep them.", resetYes:"Erase everything",
  suStep:"Workout {i} of {n}", suHelp:"Choose how many exercises you want per muscle group, then pick each exercise from the menu. Everything stays editable here, and later in the Program tab.",
@@ -499,7 +510,7 @@ function renderSeance() {
     (only2 ? '<span class="small muted">' + esc(t("resumeOf", {s:s.name, f:first, d:fdate(w.date)})) + '</span><label class="small muted" for="w-date">' + esc(t("dateOf", {x:title})) + '</label><input type="date" id="w-date" data-k="date2" value="' + esc(w.date2) + '">'
            : '<label class="small muted" for="w-date">' + esc(t("date")) + '</label><input type="date" id="w-date" value="' + esc(w.date) + '">' + (sp && w.date2 ? '<span class="small muted">' + esc(t("doneOn", {x:title, d:fdate(w.date2)})) + "</span>" : "")) +
     (sp && w.date2 && !w.done ? '<button class="btn block" data-act="showall">' + esc(showAll ? t("hideFirst", {x:first}) : t("showFirst", {x:first})) + "</button>" : "") +
-    '<span class="small muted">' + esc(t("help", {low:R.low, target:R.target})) + "</span></div>";
+    '<details class="help"><summary>' + esc(t("helpT")) + "</summary><p>" + esc(t("help", {low:R.low, target:R.target})) + "</p></details></div>";
   if (!w.done) {
     const notes = [];
     blocks.forEach((b, i) => { if (only2 && i < sp.after) return; b.forEach(e => { const n = lastNote(keyOf(e, w.entries && w.entries[e.id]), id); if (n) notes.push('<div class="note"><b>' + esc(e.name) + "</b> (" + fdate(n.date) + ")<br>" + esc(n.text) + "</div>"); }); });
@@ -541,7 +552,7 @@ function exCard(id, w, ex) {
   en.sets.forEach((s, i) => { h += row(String(i + 1), s, "s" + i, false); if (ex.light) h += row(t("light", {n:i + 1}), en.light[i], "l" + i, true); });
   h += "</div>";
   if (ex.light) h += '<div class="small muted">' + esc(t("lightHelp")) + "</div>";
-  h += '<button class="btn block" data-act="addset" data-exid="' + esc(ex.id) + '">' + esc(t("addSet")) + "</button>";
+  h += '<button class="btn ghost block" data-act="addset" data-exid="' + esc(ex.id) + '">' + esc(t("addSet")) + "</button>";
   const ln = lastNote(key, id);
   if (ln) h += '<div class="note small"><b>' + esc(t("noteAt", {d:fdate(ln.date)})) + "</b> " + esc(ln.text) + "</div>";
   h += '<textarea data-note rows="1" maxlength="500" placeholder="' + esc(t("notePh")) + '" aria-label="' + esc(t("noteLbl", {x:ex.name})) + '">' + esc(en.note || "") + "</textarea>";
@@ -827,11 +838,16 @@ function saveEx() {
 }
 
 /* ---------- Export / import ---------- */
-function exportData() {
-  S.lastExport = Date.now(); persistNow();
-  const blob = new Blob([JSON.stringify(S, null, 1)], {type:"application/json"}), a = document.createElement("a");
-  a.href = URL.createObjectURL(blob); a.download = "forge-" + today() + ".json"; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 5000); render();
+async function exportData() {
+  const name = "forge-" + today() + ".json", json = JSON.stringify(S, null, 1);
+  const done = () => { S.lastExport = Date.now(); persistNow(); render(); };
+  try {
+    const file = new File([json], name, {type:"application/json"});
+    if (navigator.canShare && navigator.canShare({files:[file]})) { await navigator.share({files:[file], title:"Forge"}); done(); return; }
+  } catch (err) { if (err && err.name === "AbortError") return; }
+  const blob = new Blob([json], {type:"application/json"}), a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000); done();
 }
 document.getElementById("imp").addEventListener("change", e => {
   const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;

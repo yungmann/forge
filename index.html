@@ -161,7 +161,7 @@ fr:{
  next:"Prochaine séance dans la rotation", lastSess:"Dernière séance : {s}, {d}", none:"Aucune séance enregistrée pour l'instant.",
  startX:"Commencer {x}", orOther:"Ou choisir une autre séance", orOtherInstead:"Ou commencer une autre séance à la place",
  welcomeT:"Bienvenue", welcomeB:"Commence par choisir un programme de départ. Tu pourras tout modifier ensuite : séances, exercices, nombre de séries, bi-sets.",
- tplPPL:"Push / Pull / Jambes", tplUL:"Haut / Bas du corps", tplEmpty:"Programme vide",
+ tplPPL:"Push / Pull / Jambes", tplUL:"Haut / Bas du corps", tplS4:"Split 4 séances : pecs/dos, épaules/bras, cuisses ×2", tplEmpty:"Programme vide",
  histEmpty:"Aucune séance enregistrée. Lance la première depuis l'onglet Séance.", sets:"séries",
  backup:"Tes séances ne sont stockées que sur cet appareil. Pense à les exporter pour avoir une sauvegarde.", exportBtn:"Exporter",
  exercise:"Exercice", maxLoad:"Charge max ({u})", e1rm:"1RM estimé", sessions:"Séances",
@@ -218,7 +218,7 @@ en:{
  next:"Next workout in the rotation", lastSess:"Last workout: {s}, {d}", none:"No workout recorded yet.",
  startX:"Start {x}", orOther:"Or pick another workout", orOtherInstead:"Or start another workout instead",
  welcomeT:"Welcome", welcomeB:"Start by choosing a starter program. You can change everything afterwards: workouts, exercises, number of sets, supersets.",
- tplPPL:"Push / Pull / Legs", tplUL:"Upper / Lower body", tplEmpty:"Empty program",
+ tplPPL:"Push / Pull / Legs", tplUL:"Upper / Lower body", tplS4:"4-day split: chest/back, shoulders/arms, legs ×2", tplEmpty:"Empty program",
  histEmpty:"No workout recorded. Start the first one from the Workout tab.", sets:"sets",
  backup:"Your workouts are only stored on this device. Export them from time to time to have a backup.", exportBtn:"Export",
  exercise:"Exercise", maxLoad:"Max weight ({u})", e1rm:"Estimated 1RM", sessions:"Workouts",
@@ -263,7 +263,36 @@ const TEMPLATES = {
  ppl:[["Push","Push",["bench","incdb","ohp","lat","push"]],["Pull","Pull",["row","pull","crow","face","curl"]],["Jambes","Legs",["squat","rdl","lp","legcurl","calf"]]],
  ul:[["Haut du corps","Upper body",["bench","row","ohp","pull","curl","push"]],["Bas du corps","Lower body",["squat","rdl","lp","legcurl","calf"]]]
 };
+/* Split 4 séances : [fr, en, groupe fr, groupe en, options] ; "+" devant = bi-set avec l'exercice précédent */
+function buildSplit4() {
+  const i = lang === "en" ? 1 : 0, ex = (fr, en, gfr, gen, o) => Object.assign(newEx(i ? en : fr, i ? gen : gfr), o || {});
+  const V = [{id:uid(), label:i ? "Barbell" : "Barre"}, {id:uid(), label:i ? "Dumbbells" : "Haltères"}];
+  const bi = e => { e.withPrev = true; return e; };
+  const sess = (fr, en, list, split) => ({id:uid(), name:i ? en : fr, split:split || null, ex:list});
+  return [
+    sess("Pecs / Dos", "Chest / Back", [
+      ex("Développé incliné barre","Incline barbell press","Pecs","Chest"), ex("Développé couché haltères","Dumbbell bench press","Pecs","Chest"),
+      ex("Écartés haltères","Dumbbell flyes","Pecs","Chest"), ex("Pull-over","Pullover","Pecs","Chest"),
+      ex("Tirage haut large","Wide-grip lat pulldown","Dos","Back"), ex("Tirage haut serré","Close-grip lat pulldown","Dos","Back"),
+      ex("Tirage bas serré","Close-grip seated cable row","Dos","Back"), ex("Grand dorsal à la poulie","Cable lat pull","Dos","Back")]),
+    sess("Épaules / Bras", "Shoulders / Arms", [
+      ex("Oiseau","Reverse fly","Épaules","Shoulders"), ex("Arrière d'épaule à la poulie","Cable rear delt fly","Épaules","Shoulders"),
+      ex("Élévations latérales","Lateral raises","Épaules","Shoulders", {light:true}), ex("Développé épaules","Overhead press","Épaules","Shoulders", {variants:V}),
+      ex("Trapèzes","Shrugs","Trapèzes","Traps"),
+      ex("Curl haltères debout","Standing dumbbell curl","Biceps","Biceps"), bi(ex("Triceps poulie à la serviette","Towel cable triceps pushdown","Triceps","Triceps")),
+      ex("Curl Scott haltères","Dumbbell preacher curl","Biceps","Biceps"), bi(ex("Barre au front","Skullcrusher","Triceps","Triceps")),
+      ex("Curl concentré assis","Seated concentration curl","Biceps","Biceps"), bi(ex("Extensions triceps allongé","Lying triceps extension","Triceps","Triceps"))],
+      {after:5, first:i ? "Shoulders" : "Épaules", title:i ? "Arms" : "Bras"}),
+    sess("Cuisses 1", "Legs 1", [
+      ex("Leg curl jambe par jambe","Single-leg curl","Ischios","Hamstrings"), ex("Leg curl allongé","Lying leg curl","Ischios","Hamstrings"),
+      ex("Soulevé de terre jambes tendues","Stiff-leg deadlift","Ischios","Hamstrings", {optional:true}),
+      ex("Leg extension","Leg extension","Quadriceps","Quads"), ex("Hack squat","Hack squat","Quadriceps","Quads")]),
+    sess("Cuisses 2", "Legs 2", [
+      ex("Adducteurs","Hip adduction","Adducteurs","Adductors"), ex("Abducteurs","Hip abduction","Abducteurs","Abductors"), ex("Mollets","Calf raises","Mollets","Calves")])
+  ];
+}
 function buildTemplate(k) {
+  if (k === "s4") return buildSplit4();
   const i = lang === "en" ? 1 : 0;
   return TEMPLATES[k].map(s => ({id:uid(), name:s[i], split:null, ex:s[2].map(x => newEx(EXN[x][i], G[EXN[x][2]][i]))}));
 }
@@ -502,7 +531,7 @@ function nextType() {
 }
 function renderStart() {
   const ss = S.program.sessions;
-  if (!ss.length) return '<div class="card"><h2>' + esc(t("welcomeT")) + '</h2><span class="small muted">' + esc(t("welcomeB")) + '</span><button class="btn primary block" data-tpl="ppl">' + esc(t("tplPPL")) + '</button><button class="btn block" data-tpl="ul">' + esc(t("tplUL")) + '</button><button class="btn block" data-tpl="empty">' + esc(t("tplEmpty")) + "</button></div>";
+  if (!ss.length) return '<div class="card"><h2>' + esc(t("welcomeT")) + '</h2><span class="small muted">' + esc(t("welcomeB")) + '</span><button class="btn primary block" data-tpl="s4">' + esc(t("tplS4")) + '</button><button class="btn block" data-tpl="ppl">' + esc(t("tplPPL")) + '</button><button class="btn block" data-tpl="ul">' + esc(t("tplUL")) + '</button><button class="btn block" data-tpl="empty">' + esc(t("tplEmpty")) + "</button></div>";
   const nxt = nextType(), last = sorted().find(w => w.done || w.paused), p = sorted().find(w => w.paused && !w.done);
   let h = "";
   if (p) {
@@ -577,7 +606,7 @@ function renderPlan() {
   let h = '<div class="card"><h3>' + esc(t("plan")) + "</h3>" +
     (ss.length ? ss.map((s, i) => '<div class="exrow"><div class="grow"><b>' + esc(s.name) + '</b><br><span class="small muted">' + esc(t("exCount", {n:s.ex.length})) + '</span></div><button class="ib" data-act="ps-up" data-i="' + i + '" aria-label="' + esc(t("up")) + '"' + (i === 0 ? " disabled" : "") + '>▲</button><button class="ib" data-act="ps-down" data-i="' + i + '" aria-label="' + esc(t("down")) + '"' + (i === ss.length - 1 ? " disabled" : "") + '>▼</button><button class="btn sm" data-act="ps-edit" data-i="' + i + '">' + esc(t("editBtn")) + "</button></div>").join("") : '<span class="small muted">' + esc(t("welcomeB")) + "</span>") +
     '<button class="btn block" data-act="ps-add">' + esc(t("addSess")) + "</button>" +
-    (!ss.length ? '<button class="btn block" data-tpl="ppl">' + esc(t("tplPPL")) + '</button><button class="btn block" data-tpl="ul">' + esc(t("tplUL")) + "</button>" : "") + "</div>";
+    (!ss.length ? '<button class="btn block" data-tpl="s4">' + esc(t("tplS4")) + '</button><button class="btn block" data-tpl="ppl">' + esc(t("tplPPL")) + '</button><button class="btn block" data-tpl="ul">' + esc(t("tplUL")) + "</button>" : "") + "</div>";
   const R = S.rule, n = Object.keys(S.workouts).length;
   h += '<div class="card"><h3>' + esc(t("ruleT")) + '</h3><div class="three"><label class="f">' + esc(t("ruleLow")) + '<input type="number" inputmode="numeric" min="1" max="30" id="r-low" value="' + R.low + '"></label><label class="f">' + esc(t("ruleTarget")) + '<input type="number" inputmode="numeric" min="1" max="40" id="r-target" value="' + R.target + '"></label><label class="f">' + esc(t("ruleTop")) + '<input type="number" inputmode="numeric" min="1" max="40" id="r-top" value="' + R.top + '"></label></div><span class="small muted">' + esc(t("ruleNote")) + "</span></div>";
   h += '<div class="card"><h3>' + esc(t("settings")) + '</h3><label class="f">' + esc(t("langT")) + '<select id="s-lang"><option value="fr"' + (lang === "fr" ? " selected" : "") + '>Français</option><option value="en"' + (lang === "en" ? " selected" : "") + '>English</option></select></label>' +

@@ -7,12 +7,12 @@
 <meta name="theme-color" content="#0E1115" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Carnet de séance">
+<meta name="apple-mobile-web-app-title" content="Forge">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<title>Carnet de séance</title>
+<title>Forge</title>
 <style>
 :root{
   --bg:#ECEEF1; --surface:#FFFFFF; --sunk:#F3F5F7; --ink:#12161C; --muted:#5B6572; --line:#D5DAE0;
@@ -116,7 +116,7 @@ hr{border:0;border-top:1px solid var(--line);width:100%;margin:0}
 <body>
 <div class="wrap">
 <header>
-  <div class="row between" style="flex-wrap:nowrap"><h1 id="ttl">Carnet de séance</h1><span id="save"></span></div>
+  <div class="row between" style="flex-wrap:nowrap"><h1 id="ttl">Forge</h1><span id="save"></span></div>
   <div class="tabs" role="tablist">
     <button role="tab" data-view="seance" id="tab-seance"></button>
     <button role="tab" data-view="progression" id="tab-progression"></button>
@@ -130,7 +130,7 @@ hr{border:0;border-top:1px solid var(--line);width:100%;margin:0}
 <input type="file" id="imp" accept=".json,application/json" hidden>
 <script>
 "use strict";
-const APP_NAME = "Carnet de séance";
+const APP_NAME = "Forge";
 const STORE = "carnet-seance-v1";
 
 /* ---------- Textes ---------- */
@@ -681,7 +681,7 @@ function saveEx() {
 function exportData() {
   S.lastExport = Date.now(); persistNow();
   const blob = new Blob([JSON.stringify(S, null, 1)], {type:"application/json"}), a = document.createElement("a");
-  a.href = URL.createObjectURL(blob); a.download = "carnet-de-seance-" + today() + ".json"; document.body.appendChild(a); a.click(); a.remove();
+  a.href = URL.createObjectURL(blob); a.download = "forge-" + today() + ".json"; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000); render();
 }
 document.getElementById("imp").addEventListener("change", e => {
